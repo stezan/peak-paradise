@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "composeApp/build/dist/wasmJs/productionExecutable/",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
