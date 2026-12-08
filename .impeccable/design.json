@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T18:46:30+00:00",
+  "title": "Design System: Peak paradise",
+  "extensions": {
+    "platform": "Compose Multiplatform for Web (Wasm, canvas). Tokens are Kotlin values; dp/sp map 1:1 to CSS px in the snippets.",
+    "colorMeta": {
+      "winter-ink": {
+        "role": "neutral",
+        "displayName": "Winter Ink",
+        "canonical": "Color(0xFF1E3A5C) in presentation/theme/Inks.kt",
+        "purpose": "Sky, set type, rules, ink bands (Inverno).",
+        "tonalRamp": [
+          "#1B2532",
+          "#293E56",
+          "#34567E",
+          "#3C6DAA",
+          "#638FC5",
+          "#95B0D0",
+          "#C3D0DF",
+          "#EFF2F5"
+        ]
+      },
+      "winter-paper": {
+        "role": "neutral",
+        "displayName": "Winter Paper",
+        "canonical": "Color(0xFFEAF0F2) in presentation/theme/Inks.kt",
+        "purpose": "Unprinted sheet (Inverno).",
+        "tonalRamp": [
+          "#21292B",
+          "#35454A",
+          "#48626A",
+          "#597F8C",
+          "#7D9FAB",
+          "#A5B9C0",
+          "#CAD4D8",
+          "#F1F3F4"
+        ]
+      },
+      "winter-glacier": {
+        "role": "secondary",
+        "displayName": "Glacier",
+        "canonical": "Color(0xFF7FB7CC) in presentation/theme/Inks.kt",
+        "purpose": "Third ink, winter: shapes; carries labels on ink.",
+        "tonalRamp": [
+          "#1D2B30",
+          "#2D4853",
+          "#3A6879",
+          "#4488A1",
+          "#6AA7BE",
+          "#99BECC",
+          "#C5D7DD",
+          "#F0F3F5"
+        ]
+      },
+      "winter-overprint": {
+        "role": "neutral",
+        "displayName": "Winter Overprint",
+        "canonical": "computed in Kotlin; hex is the rendered result",
+        "purpose": "multiply(ink, glacier): Reviews band, ranges, firs.",
+        "tonalRamp": [
+          "#182535",
+          "#223D5D",
+          "#29558A",
+          "#2B6DBA",
+          "#548ED4",
+          "#8CAFD9",
+          "#BED0E4",
+          "#EEF2F6"
+        ]
+      },
+      "summer-ink": {
+        "role": "neutral",
+        "displayName": "Summer Ink",
+        "canonical": "Color(0xFF2B4F8F) in presentation/theme/Inks.kt",
+        "purpose": "Sky, set type, rules, ink bands (Estate).",
+        "tonalRamp": [
+          "#1A2332",
+          "#283958",
+          "#324E81",
+          "#3963AD",
+          "#6085C8",
+          "#93AAD2",
+          "#C2CDE0",
+          "#EFF1F5"
+        ]
+      },
+      "summer-paper": {
+        "role": "neutral",
+        "displayName": "Summer Paper",
+        "canonical": "Color(0xFFEFF2E9) in presentation/theme/Inks.kt",
+        "purpose": "Unprinted sheet (Estate); also thirdOnInk.",
+        "tonalRamp": [
+          "#282C21",
+          "#444B34",
+          "#606C46",
+          "#7C8E57",
+          "#9CAD7B",
+          "#B7C1A4",
+          "#D4D8CA",
+          "#F3F4F1"
+        ]
+      },
+      "summer-meadow": {
+        "role": "secondary",
+        "displayName": "Meadow",
+        "canonical": "Color(0xFF6E9E3F) in presentation/theme/Inks.kt",
+        "purpose": "Third ink, summer: shapes only.",
+        "tonalRamp": [
+          "#26301D",
+          "#40532D",
+          "#59793A",
+          "#72A144",
+          "#93BE6A",
+          "#B2CB9A",
+          "#D1DDC5",
+          "#F2F5F0"
+        ]
+      },
+      "summer-overprint": {
+        "role": "neutral",
+        "displayName": "Summer Overprint",
+        "canonical": "computed in Kotlin; hex is the rendered result",
+        "purpose": "multiply(ink, meadow).",
+        "tonalRamp": [
+          "#1C3027",
+          "#2C5341",
+          "#397A5B",
+          "#43A276",
+          "#69BF97",
+          "#99CCB4",
+          "#C5DED2",
+          "#F0F5F2"
+        ]
+      },
+      "poster-red": {
+        "role": "primary",
+        "displayName": "Poster Red",
+        "canonical": "Color(0xFFC3322B) in presentation/theme/Inks.kt",
+        "purpose": "Booking action only; shared by both editions.",
+        "tonalRamp": [
+          "#341918",
+          "#5C2623",
+          "#882F2B",
+          "#B8342E",
+          "#D25C56",
+          "#D8918D",
+          "#E3C1BF",
+          "#F6EFEF"
+        ]
+      },
+      "poster-red-pressed": {
+        "role": "primary",
+        "displayName": "Pressed Red",
+        "canonical": "computed in Kotlin; hex is the rendered result",
+        "purpose": "Action hover/press: red x 0.86.",
+        "tonalRamp": [
+          "#341918",
+          "#5C2623",
+          "#882F2A",
+          "#B8342E",
+          "#D25C56",
+          "#D8918D",
+          "#E3C1BF",
+          "#F6EFEF"
+        ]
+      },
+      "action-label": {
+        "role": "primary",
+        "displayName": "Action Label White",
+        "canonical": "Color(0xFFFFFFFF) in presentation/theme/Inks.kt",
+        "purpose": "Label on the red action (only non-ink value).",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B2B2B2",
+          "#D1D1D1",
+          "#F2F2F2"
+        ]
+      }
+    },
+    "editions": {
+      "winter": {
+        "months": "November-April",
+        "ink": "#1E3A5C",
+        "paper": "#EAF0F2",
+        "third": "#7FB7CC",
+        "thirdOnInk": "#7FB7CC",
+        "red": "#C3322B",
+        "overprint": "#0F2A4A"
+      },
+      "summer": {
+        "months": "May-October",
+        "ink": "#2B4F8F",
+        "paper": "#EFF2E9",
+        "third": "#6E9E3F",
+        "thirdOnInk": "#EFF2E9",
+        "red": "#C3322B",
+        "overprint": "#133123"
+      },
+      "overprintRule": "overprint = per-channel multiply(ink, third), alpha 1",
+      "inkSoft": "ink at alpha 0.78"
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "PEAK / PARADISE; edition names; address. Size per use: hero min(23.5% width, 96sp) narrow, min(10% width, 156sp) wide."
+      },
+      "headline": {
+        "displayName": "Heading",
+        "purpose": "Section headings, 48sp narrow / 72sp wide."
+      },
+      "lettered": {
+        "displayName": "Lettered",
+        "purpose": "Values in caps: cells, buttons, calendar days, place values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Section copy, max 640dp."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Facts, lists, helper lines."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Guest review text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked caps: edition mark, pins, legend, bylines, cell labels (11sp in cells)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "ExpoOut, the only easing curve, used for the load and the reprint."
+      },
+      {
+        "name": "load-ridges",
+        "value": "translateY 44dp -> 0, 1100ms, stagger 120ms far to near, ExpoOut",
+        "purpose": "The one load moment: hero ranges slide up into register."
+      },
+      {
+        "name": "reprint",
+        "value": "700ms ExpoOut crossfade of ink, paper, third, thirdOnInk (red holds)",
+        "purpose": "Switching edition reprints the page."
+      },
+      {
+        "name": "calendar-fade",
+        "value": "fade in 180ms / out 140ms",
+        "purpose": "Calendar sheet and scrim."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0",
+        "purpose": "Ranges start in register; reprint is instant."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "900dp",
+        "purpose": "maxWidth >= 900dp switches to two-column wide sheet (LocalWide)."
+      }
+    ],
+    "layout": {
+      "sheetMax": "1344dp",
+      "gutter": {
+        "narrow": "20dp",
+        "wide": "48dp"
+      },
+      "ridgeEdge": {
+        "narrow": "56dp",
+        "wide": "88dp"
+      },
+      "sectionPadding": {
+        "narrow": "28dp top / 64dp bottom",
+        "wide": "40dp top / 96dp bottom"
+      },
+      "sequence": [
+        "hero (ink)",
+        "booking strip (paper)",
+        "House (ink, seed 11)",
+        "Seasons (paper, 23)",
+        "Reviews (overprint, 37)",
+        "Where (paper, 41)",
+        "Close (ink, 53)",
+        "Guests (paper, 67)",
+        "Footer (ink, 79)"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Action Button (WhatsApp bar)",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "The only red thing on the page; unlit until dates and guests are valid.",
+      "html": "<button class=\"ds-btn-action\">MESSAGE US ON WHATSAPP <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M2 12h19M13.5 5l7.5 7-7.5 7\"/></svg></button> <button class=\"ds-btn-action\" disabled>MESSAGE US ON WHATSAPP <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M2 12h19M13.5 5l7.5 7-7.5 7\"/></svg></button>",
+      "css": ".ds-btn-action{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:340px;min-height:54px;padding:0 18px;background:#C3322B;color:#fff;border:none;border-radius:0;cursor:pointer;margin:4px 0}.ds-btn-action:hover,.ds-btn-action:active{background:#A82B25}.ds-btn-action:focus-visible{outline:3px solid #1E3A5C;outline-offset:3px}.ds-btn-action:disabled{background:transparent;color:rgba(30,58,92,.5);box-shadow:inset 0 0 0 2px rgba(30,58,92,.35);cursor:default}"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Ink fill, paper text; calendar confirm.",
+      "html": "<button class=\"ds-btn-solid\">DONE</button>",
+      "css": ".ds-btn-solid{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:20px;min-height:46px;padding:0 18px;background:#1E3A5C;color:#EAF0F2;border:none;border-radius:0;cursor:pointer}.ds-btn-solid:focus-visible{outline:3px solid #1E3A5C;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "2dp outline in the on-colour; Open in Google Maps, print the other edition.",
+      "html": "<div class=\"ds-on-ink\"><button class=\"ds-btn-outline\">PRINT THE SUMMER EDITION <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"square\"><path d=\"M2 12h19M13.5 5l7.5 7-7.5 7\"/></svg></button></div>",
+      "css": ".ds-on-ink{background:#1E3A5C;padding:20px}.ds-btn-outline{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:20px;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:0 18px;background:transparent;color:#EAF0F2;border:2px solid #EAF0F2;border-radius:0;cursor:pointer}.ds-btn-outline:hover{background:rgba(234,240,242,.12)}.ds-btn-outline:focus-visible{outline:3px solid #EAF0F2;outline-offset:3px}"
+    },
+    {
+      "name": "Pin",
+      "kind": "custom",
+      "refersTo": "pin",
+      "description": "Tracked-caps label on paper with a stem down to what it names.",
+      "html": "<div class=\"ds-on-ink\"><span class=\"ds-pin\">SLOPES · NO CAR NEEDED</span><span class=\"ds-pin-stem\"></span></div>",
+      "css": ".ds-pin{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:12px;line-height:16px;letter-spacing:.14em;background:#EAF0F2;color:#1E3A5C;padding:4px 7px;display:inline-block}.ds-pin-stem{display:block;width:2px;height:10px;margin-left:9px;background:#EAF0F2}"
+    },
+    {
+      "name": "Booking Cells",
+      "kind": "input",
+      "refersTo": "date-cell",
+      "description": "Arrival / Departure / Guests in one 2dp-outlined row split by 2dp rules.",
+      "html": "<div class=\"ds-cells\"><button class=\"ds-cell\"><small>ARRIVAL</small><b class=\"ds-empty\">PICK</b></button><button class=\"ds-cell\"><small>DEPARTURE</small><b>14 FEB</b></button><div class=\"ds-cell\"><small>GUESTS</small><b>− 2 +</b></div></div>",
+      "css": ".ds-cells{display:flex;border:2px solid #1E3A5C;background:#EAF0F2;max-width:420px}.ds-cell{flex:1;text-align:left;background:transparent;border:none;border-right:2px solid #1E3A5C;padding:8px 10px;color:#1E3A5C;cursor:pointer}.ds-cell:last-child{border-right:none}.ds-cell small{display:block;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em}.ds-cell b{display:block;margin-top:4px;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:26px}.ds-cell b.ds-empty{color:rgba(30,58,92,.78)}.ds-cell:hover,.ds-cell:focus-visible{background:rgba(30,58,92,.08);outline:2px solid #1E3A5C;outline-offset:-2px}"
+    },
+    {
+      "name": "Room Pins",
+      "kind": "chip",
+      "description": "Selectable room labels that swap the plate.",
+      "html": "<div class=\"ds-on-ink\"><button class=\"ds-chip ds-sel\">LIVING ROOM</button> <button class=\"ds-chip\">KITCHEN</button> <button class=\"ds-chip\">BATHROOM</button></div>",
+      "css": ".ds-chip{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;padding:7px 10px;background:transparent;color:#EAF0F2;border:1.5px solid rgba(234,240,242,.6);border-radius:0;cursor:pointer}.ds-chip:hover{background:rgba(234,240,242,.16)}.ds-chip:focus-visible{outline:3px solid #7FB7CC}.ds-chip.ds-sel{background:#EAF0F2;color:#1E3A5C;border-color:#EAF0F2}"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "description": "IT · EN box, top right of the sheet.",
+      "html": "<div class=\"ds-on-ink\"><div class=\"ds-lang\"><button>IT</button><button class=\"ds-sel\">EN</button></div></div>",
+      "css": ".ds-lang{display:inline-flex;border:1.5px solid #7FB7CC}.ds-lang button{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;padding:7px 10px;background:transparent;color:#7FB7CC;border:none;cursor:pointer}.ds-lang button:hover{background:rgba(127,183,204,.18)}.ds-lang button.ds-sel{background:#7FB7CC;color:#1E3A5C}.ds-lang button:focus-visible{outline:2px solid #EAF0F2}"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "description": "A photo set in the sheet with a 6dp paper border; never recoloured.",
+      "html": "<div class=\"ds-on-ink\"><div class=\"ds-plate\"><div class=\"ds-photo\"></div></div></div>",
+      "css": ".ds-plate{background:#EAF0F2;padding:6px;width:240px}.ds-photo{aspect-ratio:4/3;background:#0F2A4A}"
+    },
+    {
+      "name": "Legend",
+      "kind": "custom",
+      "description": "Printer's specs in tracked caps, ruled 2dp underneath.",
+      "html": "<div class=\"ds-legend\">3 GUESTS · 2 BEDROOMS · 1 BATHROOM · PRIVATE PARKING</div>",
+      "css": ".ds-legend{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;color:#1E3A5C;padding-bottom:9px;border-bottom:2px solid #1E3A5C;background:#EAF0F2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seasonal Reissue",
+    "overview": "The page is a Val di Sole travel poster, printed flat in four litho inks and reissued every season: the winter edition (Inverno) from November to April, the summer edition (Estate) from May to October. Everything is a printed object. The sky carries spatter grain, mountains are stacked flat ridge silhouettes with a band of a second ink under the crests, photographs sit in the sheet as plates with paper showing through as a border, and type is either lettered (tall condensed display caps) or set (a semi-condensed text face with tabular figures).\n\nThe page renders to a canvas through Compose Multiplatform (Wasm), so every token here is a Kotlin value (`Color`, `dp`, `sp`, `TextStyle`), not CSS. The source of truth is `presentation/theme/Inks.kt` (inks, overprint, reprint), `presentation/theme/Type.kt` (type styles) and `presentation/poster/Parts.kt` (primitives, `SheetMax`). Density is poster-like: big lettering, wide ink fields, few elements per band. Scrolling walks down the valley. Each section's top edge is cut along a ridge line in the colour above, so the page reads as layer after layer of the valley.",
+    "keyCharacteristics": [
+      "Four inks per edition. Other tones come only from an overprint or a transparent wash of an ink.",
+      "Red is printed on one thing only: the booking action.",
+      "Square corners everywhere, 2dp ink rules, no shadows.",
+      "Lettered caps (Big Shoulders Display) over set text (Barlow Semi Condensed), with tabular figures throughout.",
+      "Ridge-edged full-bleed sections inside a centred column up to 1344dp.",
+      "Two motions only: the ridges slide up once on load, and the inks crossfade on reprint."
+    ],
+    "rules": [
+      {
+        "name": "The Four Inks Rule",
+        "body": "An edition is ink, paper, third and red. Any other tone is either the multiply overprint of ink and third, or an ink at reduced alpha: inkSoft is ink at 78% for quiet text on paper, paper at 86–92% for body text on ink, ink at 72% for the calendar scrim, and ink or paper at 8–18% for hover washes. Never introduce a new hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is The Booking Rule",
+        "body": "Red appears on the booking action only. A disabled action stays unlit: an ink outline at 35% with its label at 50%, no red. The bar lights only once dates and guests are valid.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reprint Rule",
+        "body": "Switching edition swaps all four inks of the whole page at once. Edition cards in Due stagioni are always printed in their own edition's inks, whichever edition is live.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettered Or Set Rule",
+        "body": "Every piece of text is either lettered (Big Shoulders, caps) or set (Barlow). Lettered text is for words meant to be seen from across the room, and for values. Set text is for reading. There is nothing in between.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Labels, body and lettered values all set `tnum`, so dates, guest counts and specs line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ridge Sequence",
+        "body": "Sections alternate ink and paper down the valley, each cut along a seeded ridge in the colour above. The order is hero (ink sky) → booking strip (paper) → House (ink, seed 11) → Seasons (paper, 23) → Reviews (overprint, 37) → Where (paper, 41) → Close (ink, 53) → Guests (paper, 67) → footer (ink, 79; edge 48dp / 72dp).",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "No shadows and no blur. If something must sit above the page, dim the page with its own ink.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour from `LocalInks.current`. Use `overprint` for the extra dark tone and an alpha wash of an ink for quiet text and hover.",
+      "Do keep poster red for the booking action, unlit until the enquiry is valid.",
+      "Do open every new section with a `RidgeEdge` in the colour above, and alternate ink and paper down the valley.",
+      "Do set photos as `Plate`s with a paper border (an ink border on paper) and never recolour them.",
+      "Do keep content inside `SheetMax` (1344dp) with 20dp / 48dp gutters, and switch layout only at 900dp.",
+      "Do letter values and headings in Big Shoulders caps, and set reading text in Barlow Semi Condensed with tabular figures.",
+      "Do draw new marks in the single 2dp square-capped stroke from `Marks.kt`."
+    ],
+    "donts": [
+      "Don't print red on anything except the booking action: no red links, badges, errors or decoration.",
+      "Don't add a hue outside the edition's four inks, or pick a hand-mixed \"dark\" when the overprint exists.",
+      "Don't round corners or add shadows or blur.",
+      "Don't add motion beyond the load slide-up, the reprint crossfade and the calendar fade.",
+      "Don't build the listing clone: a photo gallery or carousel, an amenity icon grid, or a sticky green booking bar."
+    ]
+  }
+}

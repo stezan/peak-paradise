@@ -31,19 +31,16 @@ kotlin {
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
-            implementation(compose.material)
             implementation(compose.ui)
             implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
-            implementation(libs.ktor.client.core)
-            implementation(libs.coil.compose.core)
-            implementation(libs.coil.compose)
-            implementation(libs.coil.mp)
-            implementation(libs.coil.network.ktor)
             implementation(libs.kodein.di.compose)
         }
     }
 }
 
-
+compose.resources {
+    packageOfResClass = "peakparadise.resources"
+    publicResClass = false
+    generateResClass = always
+}

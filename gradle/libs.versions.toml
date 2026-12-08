@@ -1,16 +1,9 @@
 [versions]
 compose-plugin = "1.7.3"
 kotlin = "2.0.10"
-coil3 = "3.0.0-alpha06"
-ktor = "3.0.0-wasm2"
 kodeinDiCompose = "7.22.0"
 
 [libraries]
-ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
-coil-compose-core = { module = "io.coil-kt.coil3:coil-compose-core", version.ref = "coil3" }
-coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor", version.ref = "coil3" }
-coil-mp = { module = "io.coil-kt.coil3:coil", version.ref = "coil3" }
 kodein-di-compose = { module = "org.kodein.di:kodein-di-framework-compose", version.ref = "kodeinDiCompose" }
 
 [plugins]

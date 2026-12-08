@@ -1,0 +1,317 @@
+{
+  "source": "https://www.airbnb.com/rooms/775043111424009624/reviews",
+  "retrieved": "2026-12-08",
+  "summary": {
+    "rating": 4.91,
+    "reviewCount": 33,
+    "distribution": {
+      "5": 0.91,
+      "4": 0.09,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    },
+    "categories": {
+      "cleanliness": 4.9,
+      "accuracy": 4.9,
+      "checkIn": 4.9,
+      "communication": 4.9,
+      "location": 4.9,
+      "value": 4.9
+    },
+    "guestFavorite": true
+  },
+  "notes": "Texts are verbatim. 'original' is what the guest wrote; 'en' is the original when the guest wrote in English, otherwise Airbnb's machine translation (null where Airbnb showed no translation); 'it' is set only when the guest wrote in Italian. Host responses were captured in Airbnb's English translation only. Order is Airbnb's 'Most relevant'.",
+  "reviews": [
+    {
+      "name": "Elisa",
+      "rating": 5,
+      "date": "2026-12",
+      "lang": "it",
+      "original": "Davide e la sua famiglia sono stati fin da subito molto accoglienti e disponibili. La mamma Dolores ci ha offerto lo strudel appena arrivati e quando siamo ripartiti ci ha dato dei biscottini fatti da lei. Ci siamo sentiti in famiglia. L'appartamento era molto caldo, pulitissimo ed accogliente. Tutto perfetto. Grazie mille per la bellissima vacanza!!!",
+      "it": "Davide e la sua famiglia sono stati fin da subito molto accoglienti e disponibili. La mamma Dolores ci ha offerto lo strudel appena arrivati e quando siamo ripartiti ci ha dato dei biscottini fatti da lei. Ci siamo sentiti in famiglia. L'appartamento era molto caldo, pulitissimo ed accogliente. Tutto perfetto. Grazie mille per la bellissima vacanza!!!",
+      "en": null
+    },
+    {
+      "name": "Nina",
+      "rating": 5,
+      "date": "2026-08",
+      "lang": "fr",
+      "original": "Excellent séjour chez Davide et Stefano, très accueillant, et logement plus grand que sur les photos ! donc bonne surprise. Nous avons été accueilli par un gâteau fait par leur maman ! Logement propre, bien entretenu. Bref, un super séjour ! ⭐⭐⭐⭐⭐",
+      "en": "Excellent stay at Davide and Stefano's. They were very welcoming, and the accommodation was bigger than in the pictures! So it was a nice surprise. We were welcomed with a cake made by their mom! Clean, well-maintained home. In short, a great stay! ⭐⭐⭐⭐⭐"
+    },
+    {
+      "name": "Gianni",
+      "rating": 5,
+      "date": "2025-08",
+      "lang": "it",
+      "original": "L'appartamento di Davide è collocato al secondo piano di una piccola palazzina, con parcheggio privato. E' un appartamento di grandi dimensioni e dotato di ogni cosa di cui si possa avere bisogno, molto più del minimo che ci si possa aspettare. La comunicazione con Davide è stata eccezionalmente efficace ed immediata: nessun problema per check-in e check-out ed è stato sempre disponibile per fornire consigli ed ogni altra informazione di cui potessimo avere bisogno. La zona è tranquilla e centrale al tempo stesso: in soli 5 minuti a piedi c'è un supermercato, vari ristoranti, pizzerie, ed ogni cosa di cui si possa avere bisogno. Siamo stati coccolati dalla mamma di Davide con i suoi dolci, che abbiamo apprezzato moltissimo! In breve: la casa di Davide è perfetta come base per escursioni e per la sorprendente quantità di attività che offre la val di Sole. Assolutamente consigliabile!",
+      "it": "L'appartamento di Davide è collocato al secondo piano di una piccola palazzina, con parcheggio privato. E' un appartamento di grandi dimensioni e dotato di ogni cosa di cui si possa avere bisogno, molto più del minimo che ci si possa aspettare. La comunicazione con Davide è stata eccezionalmente efficace ed immediata: nessun problema per check-in e check-out ed è stato sempre disponibile per fornire consigli ed ogni altra informazione di cui potessimo avere bisogno. La zona è tranquilla e centrale al tempo stesso: in soli 5 minuti a piedi c'è un supermercato, vari ristoranti, pizzerie, ed ogni cosa di cui si possa avere bisogno. Siamo stati coccolati dalla mamma di Davide con i suoi dolci, che abbiamo apprezzato moltissimo! In breve: la casa di Davide è perfetta come base per escursioni e per la sorprendente quantità di attività che offre la val di Sole. Assolutamente consigliabile!",
+      "en": "Davide's apartment is located on the second floor of a small building, with private parking. It is a large apartment and equipped with everything you could need, much more than the minimum you could expect. Communication with Davide was exceptionally effective and immediate: no problems for check-in and check-out and he was always available to provide advice and any other information we might need. The area is quiet and central at the same time: in just a 5-minute walk there is a supermarket, various restaurants, pizzerias, and everything you might need. We were pampered by Davide's mother with her sweets, which we enjoyed very much! In short: Davide's house is perfect as a base for excursions and for the surprising amount of activities that the Val di Sole offers. Absolutely recommended!"
+    },
+    {
+      "name": "Irene",
+      "rating": 5,
+      "date": "2025-08",
+      "lang": "it",
+      "original": "Appartamento spazioso e ben fornito di tutto il necessario, ottima posizione con parcheggio gratuito in spazio privato. Davide e le sua famiglia sono stati ottimi host, ci hanno viziati con dolci fatti in casa, frutta e verdura del loro orto… consigliatissimo!",
+      "it": "Appartamento spazioso e ben fornito di tutto il necessario, ottima posizione con parcheggio gratuito in spazio privato. Davide e le sua famiglia sono stati ottimi host, ci hanno viziati con dolci fatti in casa, frutta e verdura del loro orto… consigliatissimo!",
+      "en": "Spacious apartment and well equipped with everything you need, great location with free parking in a private space. Davide and his family were excellent hosts, they spoiled us with homemade sweets, fruit and vegetables from their garden... highly recommended!"
+    },
+    {
+      "name": "Frank",
+      "rating": 5,
+      "date": "2025-02",
+      "lang": "en",
+      "original": "Wd had an awesome stay! Ski jus is a short walk away, same distance for a great Coop store. Centre of the town close by to eat or shop. Lots of activities swimming, sports or anything really. Service also great amazing host with all kinds of surprises 😉, good and friendly communication. Overall I would recommend, and stay there again!",
+      "en": "Wd had an awesome stay! Ski jus is a short walk away, same distance for a great Coop store. Centre of the town close by to eat or shop. Lots of activities swimming, sports or anything really. Service also great amazing host with all kinds of surprises 😉, good and friendly communication. Overall I would recommend, and stay there again!"
+    },
+    {
+      "name": "Faye",
+      "rating": 5,
+      "date": "2026-02",
+      "lang": "it",
+      "original": "Appartamento meravigliosamente spazioso con balcone e una vista mozzafiato. Abbiamo ammirato l'alba e il tramonto. Proprietari adorabili; ci è stato preparato dello strudel che abbiamo trovato proprio davanti alla porta di casa, il che era meraviglioso. Non ci è mancato nulla in casa e la doccia è fantastica. Anche la posizione è ideale, vicino alle piste e a pochi passi da negozi di alimentari, dove fare colazione o cenare",
+      "it": "Appartamento meravigliosamente spazioso con balcone e una vista mozzafiato. Abbiamo ammirato l'alba e il tramonto. Proprietari adorabili; ci è stato preparato dello strudel che abbiamo trovato proprio davanti alla porta di casa, il che era meraviglioso. Non ci è mancato nulla in casa e la doccia è fantastica. Anche la posizione è ideale, vicino alle piste e a pochi passi da negozi di alimentari, dove fare colazione o cenare",
+      "en": "Wonderfully spacious apartment with a balcony and a breathtaking view. We admired the sunrise and sunset. Lovely owners; strudel was prepared for us, which we found right at the front door, which was wonderful. We didn't miss anything in the house and the shower is fantastic. The location is also ideal, close to the slopes and a few steps from grocery stores, where you can have breakfast or dinner."
+    },
+    {
+      "name": "Chin Yi",
+      "rating": 5,
+      "date": "2025-02",
+      "lang": "en",
+      "original": "Davide is friendly and always ready to help. He was flexible with check-in time. The house was warm, spacious and clean, bedlinens and towels smelled fresh and clean, and had everything we needed, e.g. shampoo, shower cream, sponge for cleaning plates, etc. We were comfortable and would be happy to return.",
+      "en": "Davide is friendly and always ready to help. He was flexible with check-in time. The house was warm, spacious and clean, bedlinens and towels smelled fresh and clean, and had everything we needed, e.g. shampoo, shower cream, sponge for cleaning plates, etc. We were comfortable and would be happy to return."
+    },
+    {
+      "name": "Elena",
+      "rating": 5,
+      "date": "2025-03",
+      "lang": "it",
+      "original": "Ho soggiornato un weekend qui con i miei genitori e ci siamo trovati molto bene. Host gentilissimi e sempre disponibili. Casa molto spaziosa e pulita, dotata di tutto il necessario. Speriamo di tornarci presto!",
+      "it": "Ho soggiornato un weekend qui con i miei genitori e ci siamo trovati molto bene. Host gentilissimi e sempre disponibili. Casa molto spaziosa e pulita, dotata di tutto il necessario. Speriamo di tornarci presto!",
+      "en": "I stayed here with my parents for a weekend and we had a great time. Hosts who are very kind and always available. Very spacious and clean house, equipped with everything you need. We hope to be back soon!"
+    },
+    {
+      "name": "Carlo",
+      "rating": 5,
+      "date": "2025-07",
+      "lang": "it",
+      "original": "Ampio appartamento al secondo piano dell'edificio. Lo spazio era abbondante per due persone. Balcone con vista sulla vallata. Appartamento molto ben tenuto e accuratamente in ordine e pulito, Abbiamo trovato tutto il necessario anche per un soggiorno prolungato. Accoglienza calorosa. Disponibilità per qualsiasi problema. La signora Dolores (mamma di Davide) ci ha \"coccolati\" con i suoi dolci e le primizie del suo orto.",
+      "it": "Ampio appartamento al secondo piano dell'edificio. Lo spazio era abbondante per due persone. Balcone con vista sulla vallata. Appartamento molto ben tenuto e accuratamente in ordine e pulito, Abbiamo trovato tutto il necessario anche per un soggiorno prolungato. Accoglienza calorosa. Disponibilità per qualsiasi problema. La signora Dolores (mamma di Davide) ci ha \"coccolati\" con i suoi dolci e le primizie del suo orto.",
+      "en": "Large apartment on the second floor of the building. The space was ample for two people. Balcony with valley view. Very well maintained and carefully tidy and clean apartment, We found everything we needed for an extended stay. Warm welcome. Availability for any problem. Mrs. Dolores (Davide's mother) \"pampered\" us with her sweets and the first fruits of her garden."
+    },
+    {
+      "name": "Jarosław",
+      "rating": 5,
+      "date": "2025-02",
+      "lang": "pl",
+      "original": "Miejsce doskonały. Doskonała współpraca z gospodarzem. Który dba o gości jak domowników. polecam!!!",
+      "en": "Perfect place. Excellent cooperation with the host. Who cares for guests like family. I recommend it!!!"
+    },
+    {
+      "name": "Lara",
+      "rating": 5,
+      "date": "2025-01",
+      "lang": "it",
+      "original": "l'appartamento offre tutto quello che promette. il soggiorno risulta quindi molto piacevole e confortevole. gli spazi sono ampi e tipici di un appartamento residenziale. gli host sono straordinari: cortesi senza mai essere invadenti. ci hanno coccolato con pensieri e gustosi dolci.",
+      "it": "l'appartamento offre tutto quello che promette. il soggiorno risulta quindi molto piacevole e confortevole. gli spazi sono ampi e tipici di un appartamento residenziale. gli host sono straordinari: cortesi senza mai essere invadenti. ci hanno coccolato con pensieri e gustosi dolci.",
+      "en": "the apartment offers everything it promises. the stay is therefore very pleasant and comfortable. the spaces are large and typical of a residential apartment. the hosts are extraordinary: courteous without ever being intrusive. They pampered us with thoughtful touches and tasty sweets."
+    },
+    {
+      "name": "Ilario",
+      "rating": 5,
+      "date": "2024-08",
+      "lang": "it",
+      "original": "Davide e la sua famiglia sono stati squisitamente gentili e disponibili, ben oltre le aspettative. Se tornerò a Malè saranno la mia prima scelta.",
+      "it": "Davide e la sua famiglia sono stati squisitamente gentili e disponibili, ben oltre le aspettative. Se tornerò a Malè saranno la mia prima scelta.",
+      "en": "Davide and his family were exquisitely kind and helpful, far beyond expectations. If I go back to Malè, they'll be my first choice."
+    },
+    {
+      "name": "Maria",
+      "rating": 5,
+      "date": "2024-08",
+      "lang": "it",
+      "original": "L'appartamento è perfetto, pulitissimo e curato in ogni dettaglio, la cucina è accessoriata con tutto l'occorrente. Posizione comodissima e vicino a tutto. Il valore aggiunto è sicuramente la disponibilità e gentilezza dei proprietari: Davide e Dolores sono stati gentilissimi nell'accoglierci e durante il soggiorno ci hanno portato torte, strudel e biscotti buonissimi fatti in casa. Consiglio a tutti di soggiornare da Davide!",
+      "it": "L'appartamento è perfetto, pulitissimo e curato in ogni dettaglio, la cucina è accessoriata con tutto l'occorrente. Posizione comodissima e vicino a tutto. Il valore aggiunto è sicuramente la disponibilità e gentilezza dei proprietari: Davide e Dolores sono stati gentilissimi nell'accoglierci e durante il soggiorno ci hanno portato torte, strudel e biscotti buonissimi fatti in casa. Consiglio a tutti di soggiornare da Davide!",
+      "en": "The apartment is perfect, very clean and cared for in every detail, the kitchen is equipped with everything you need. Convenient location and close to everything. The added value is definitely the availability and kindness of the owners: Davide and Dolores were very kind in welcoming us and during the stay they brought us very good homemade cakes, strudels and cookies. I recommend everyone to stay at Davide's!"
+    },
+    {
+      "name": "Luca",
+      "rating": 4,
+      "date": "2024-09",
+      "lang": "it",
+      "original": "Dolores e' stata molto gentile e disponibile per tutto iil tempo della nostra permanenza. La casa e' spaziosa e ben accessoriata. Una nota dolente e' stata che l'appartamento era un po freddo. Il riscaldamento e' centralizzato e a settembre era spento",
+      "it": "Dolores e' stata molto gentile e disponibile per tutto iil tempo della nostra permanenza. La casa e' spaziosa e ben accessoriata. Una nota dolente e' stata che l'appartamento era un po freddo. Il riscaldamento e' centralizzato e a settembre era spento",
+      "en": "Dolores was very kind and helpful throughout our stay. The house is spacious and well equipped. One sore point was that the apartment was a little cold. The heating is centralized, and in September it was off",
+      "response_en": "Hi Luca, and thank you for staying with us, we are glad you found a spacious and welcoming environment 😊 As you rightly wrote, the central heating was off, and it's on from November 1 to April 30! Usually in September the temperatures are higher, thisyear there has been a sudden cold that caught us a little unprepared, but we will take your review as an inspiration to improve 💪 In the meantime, have a good continuation and we hope to have you back soon 🚀"
+    },
+    {
+      "name": "Alessandro",
+      "rating": 5,
+      "date": "2024-08",
+      "lang": "it",
+      "original": "Oltre a Davide che ha mantenuto una discrezione nei messaggi mai invasiva ma sempre gentilissima e disponibile, vorrei ringraziare anche la sua mamma che si è sempre dimostrata accogliente e disponibile . Molto apprezzate anche le pere appena colte e la torta sbrisolona che ci ha fatto trovare davanti alla porta.",
+      "it": "Oltre a Davide che ha mantenuto una discrezione nei messaggi mai invasiva ma sempre gentilissima e disponibile, vorrei ringraziare anche la sua mamma che si è sempre dimostrata accogliente e disponibile . Molto apprezzate anche le pere appena colte e la torta sbrisolona che ci ha fatto trovare davanti alla porta.",
+      "en": "In addition to Davide who maintained discretion in messages that were never invasive but always very kind and helpful, I would also like to thank his mother who has always been welcoming and helpful. We also really appreciated the freshly picked pears and the sbrisolona cake that he left for us in front of the door."
+    },
+    {
+      "name": "Claudio",
+      "rating": 5,
+      "date": "2024-07",
+      "lang": "it",
+      "original": "Appartamento spazioso e pulito, in tre minuti a piedi eri in centro con tutti i servizi a disposizione. Hanno allietato il nostro soggiorno i meravigliosi dolci della mamma di Davide.",
+      "it": "Appartamento spazioso e pulito, in tre minuti a piedi eri in centro con tutti i servizi a disposizione. Hanno allietato il nostro soggiorno i meravigliosi dolci della mamma di Davide.",
+      "en": "Spacious and clean apartment, in a three-minute walk you were in the center with all the services available. Davide's mother's wonderful sweets brightened our stay."
+    },
+    {
+      "name": "Jaimy",
+      "rating": 5,
+      "date": "2024-07",
+      "lang": "nl",
+      "original": "Het appartement lag op een goede locatie. Met een half uur rijden kon je prachtig wandelen in de Val di Peio, Val di Rabbi en bij Madonna di Campiglio. Wij zijn maar 5 dagen geweest, dus we hebben lang niet alle mooie wandelingen kunnen maken. Davide was snel met reageren en gaf verschillende tips voor wandelingen, wat je kon doen in de omgeving en waar je het lekkerst kon eten. Erg fijn! Het appartement was zoals omschreven en voorziet in alles wat je nodig hebt. Op de dag van aankomst werden we vriendelijk (in het Italiaans) ontvangen door moeder Dolores. Er stond wat lekkers voor ons klaar en verschillende keren vonden we wat lekkers voor de deur van het appartement bij thuiskomst. De hele familie is zeer vriendelijk en behulpzaam en maakt dat het voelt alsof je thuis bent. Nogmaals bedankt!",
+      "en": "The apartment was in a good location. With a half hour drive you could walk beautifully in the Val di Peio, Val di Rabbi and at Madonna di Campiglio. We have only been for 5 days, so we have not been able to take all the beautiful walks. Davide was quick to respond and gave several tips for walks, what you could do in the area and where you could eat the best. Very nice! The apartment was as described and provides everything you need. On the day of arrival we were kindly (in Italian) received by mother Dolores. There was some goodies ready for us and several times we found some goodies at the door of the apartment when we got home. The whole family is very friendly and helpful and makes it feel like you are home. Thanks again!"
+    },
+    {
+      "name": "Paolo",
+      "rating": 5,
+      "date": "2024-07",
+      "lang": "it",
+      "original": "Appartamento molto spazioso. Abbiamo una neonata che ha un anno ed ha dormito in mezzo a noi. Eravamo stati comunque prontamente avvisati ed abbiamo scelto di \"correre il rischio\". Per una coppia è quasi esagerato. Pulizia e disponibilità di Davide al top. Prezzo giusto. Se capita di tornare in zona sarà una scelta sicura.",
+      "it": "Appartamento molto spazioso. Abbiamo una neonata che ha un anno ed ha dormito in mezzo a noi. Eravamo stati comunque prontamente avvisati ed abbiamo scelto di \"correre il rischio\". Per una coppia è quasi esagerato. Pulizia e disponibilità di Davide al top. Prezzo giusto. Se capita di tornare in zona sarà una scelta sicura.",
+      "en": "Very spacious apartment. We have a baby girl who is a year old and slept among us. We were still promptly notified and we chose to \"take the risk\". It's almost exaggerated for a couple. Davide's cleanliness and availability at the top. Right price. If you happen to come back to the area, it will be a safe choice."
+    },
+    {
+      "name": "Christian",
+      "rating": 4,
+      "date": "2024-04",
+      "lang": "fr",
+      "original": "sejour agreable merci pour tous les bons gateaux ...",
+      "en": "Pleasant stay Thank you for all the delicious cakes..."
+    },
+    {
+      "name": "Victor",
+      "rating": 5,
+      "date": "2024-01",
+      "lang": "en",
+      "original": "Stefano was such a good hostzl. Himself and his very cute mother welcomed us in the apartment, parking spot was waiting for us there. Right after 20 minutes we woke up with THE BEST authentic chocolate cake at the door, freshly made!!!! Everything was very clear and Stefano kept in touch with me to assure everything is more than fine, and it sure was. We're definitely coming back!! Recommended for anyone who looks for a quiet place, functional ammenities and LOVELY hosts!",
+      "en": "Stefano was such a good hostzl. Himself and his very cute mother welcomed us in the apartment, parking spot was waiting for us there. Right after 20 minutes we woke up with THE BEST authentic chocolate cake at the door, freshly made!!!! Everything was very clear and Stefano kept in touch with me to assure everything is more than fine, and it sure was. We're definitely coming back!! Recommended for anyone who looks for a quiet place, functional ammenities and LOVELY hosts!",
+      "response_en": "Thank you Victor! We hope to see you soon 😊"
+    },
+    {
+      "name": "Subir",
+      "rating": 5,
+      "date": "2023-09",
+      "lang": "en",
+      "original": "Very comfortable stay. Everything inside the apartment is clean. Host is very responsive, polite and helpful. Stefano's mother provided handmade tasty biscuits. The valley is very scenic: apple gardens. We drove around 2 hours to reach Dolomites Alps. Highly recommended to stay.",
+      "en": "Very comfortable stay. Everything inside the apartment is clean. Host is very responsive, polite and helpful. Stefano's mother provided handmade tasty biscuits. The valley is very scenic: apple gardens. We drove around 2 hours to reach Dolomites Alps. Highly recommended to stay."
+    },
+    {
+      "name": "Gary",
+      "rating": 5,
+      "date": "2024-03",
+      "lang": "en",
+      "original": "I communicated mostly with Davide. Our meeting time was delayed because of a flight delay of mine, and everyone was very flexible. Davide and his mother, Dolores, met us, gave us the tour, and Dolores even prepared us a few biscotti and brought us focaccia after we arrived late and all restaurants were closed. Everyone responded quickly, left us our privacy, and gave great suggestions on where to eat, where to ski, rent skis, etc. There were no problems, and hopefully they feel like we left the place the same way we found it (minus the biscotti and delicious apple cake of course). Thank you all for a wonderful stay.",
+      "en": "I communicated mostly with Davide. Our meeting time was delayed because of a flight delay of mine, and everyone was very flexible. Davide and his mother, Dolores, met us, gave us the tour, and Dolores even prepared us a few biscotti and brought us focaccia after we arrived late and all restaurants were closed. Everyone responded quickly, left us our privacy, and gave great suggestions on where to eat, where to ski, rent skis, etc. There were no problems, and hopefully they feel like we left the place the same way we found it (minus the biscotti and delicious apple cake of course). Thank you all for a wonderful stay."
+    },
+    {
+      "name": "Estefana",
+      "rating": 5,
+      "date": "2023-07",
+      "lang": "en",
+      "original": "Great location, apartment is spacious and close to many grocery stores and restaurants, yet private and quiet. We enjoyed the wonderful and delicious baked goods-excellent hospitality by the family.",
+      "en": "Great location, apartment is spacious and close to many grocery stores and restaurants, yet private and quiet. We enjoyed the wonderful and delicious baked goods-excellent hospitality by the family."
+    },
+    {
+      "name": "Ewa",
+      "rating": 5,
+      "date": "2024-02",
+      "lang": "en",
+      "original": "It was a great stay: a comfortable, clean apartment, with all the things you might need during a week-long vacation. Very nice hosts and very nice sweet treat. We highly recommend it. Ewa & Jaro & Bartek",
+      "en": "It was a great stay: a comfortable, clean apartment, with all the things you might need during a week-long vacation. Very nice hosts and very nice sweet treat. We highly recommend it. Ewa & Jaro & Bartek",
+      "response_en": "Thank you for the nice review Ewa! We hope to see you soon 🙂"
+    },
+    {
+      "name": "Vittorio",
+      "rating": 5,
+      "date": "2023-07",
+      "lang": "it",
+      "original": "Esperienza ottima, host e la mamma persone fantastiche , consiglio vivamente questa struttura .",
+      "it": "Esperienza ottima, host e la mamma persone fantastiche , consiglio vivamente questa struttura .",
+      "en": "Great experience. The host and his mom are fantastic people. I highly recommend this place."
+    },
+    {
+      "name": "Marta",
+      "rating": 5,
+      "date": "2023-07",
+      "lang": "it",
+      "original": "Stefano e famiglia sono stati gentilissimi! Non solo la casa era pulitissima e perfetta, ma sono stati anche molto disponibili per trovare uno spazio nanna per la nostra bambina di un anno e mezzo. Inoltre ci hanno offerto diverse cose che hanno reso il nostro soggiorno veramente perfetto! Raccomandiamo assolutamente",
+      "it": "Stefano e famiglia sono stati gentilissimi! Non solo la casa era pulitissima e perfetta, ma sono stati anche molto disponibili per trovare uno spazio nanna per la nostra bambina di un anno e mezzo. Inoltre ci hanno offerto diverse cose che hanno reso il nostro soggiorno veramente perfetto! Raccomandiamo assolutamente",
+      "en": "Stefano and his family were very kind! Not only was the house very clean and perfect, but they were also very helpful in finding a sleeping space for our one-and-a-half-year-old daughter. They also offered us several things that made our stay truly perfect! We absolutely recommend it"
+    },
+    {
+      "name": "Jennifer",
+      "rating": 5,
+      "date": "2024-01",
+      "lang": "it",
+      "original": "È stata una splendida esperienza. l'appartamento ha tutto quello che serve per il soggiorno, la cucina è molto grande con lavastoviglie, bollitore e tutto. Stefano e la madre sono gentilissimi, ci hanno fatto sentire come a casa. Ci hanno fatto trovare biscottini, strudel e anche una bottiglia di prosecco in occasione del capodanno. Altamente consigliato",
+      "it": "È stata una splendida esperienza. l'appartamento ha tutto quello che serve per il soggiorno, la cucina è molto grande con lavastoviglie, bollitore e tutto. Stefano e la madre sono gentilissimi, ci hanno fatto sentire come a casa. Ci hanno fatto trovare biscottini, strudel e anche una bottiglia di prosecco in occasione del capodanno. Altamente consigliato",
+      "en": "It was a wonderful experience. the apartment has everything you need for the living room, the kitchen is very large with a dishwasher, kettle and everything. Stefano and his mother are very kind, they made us feel at home. They made us find cookies, strudel, and even a bottle of prosecco on New Year's Eve. Highly recommended"
+    },
+    {
+      "name": "Mauro",
+      "rating": 5,
+      "date": "2023-08",
+      "lang": "it",
+      "original": "Posizione strategica in una valle molto bella e piena di possibilità. Paesino (Malè) delizioso. Ospiti veramente gentili e sempre pronti a rispondere ad ogni necessità.",
+      "it": "Posizione strategica in una valle molto bella e piena di possibilità. Paesino (Malè) delizioso. Ospiti veramente gentili e sempre pronti a rispondere ad ogni necessità.",
+      "en": "Strategic location in a very beautiful valley full of possibilities. Delightful village (Malè). Really nice hosts and always ready to respond to every need.",
+      "response_en": "Thank you, Mauro. We hope to be able to welcome you again!"
+    },
+    {
+      "name": "Antonio",
+      "rating": 5,
+      "date": "2023-07",
+      "lang": "it",
+      "original": "ottimo in tutto quello che cercavo mamma splendida e gentilissima",
+      "it": "ottimo in tutto quello che cercavo mamma splendida e gentilissima",
+      "en": "Excellent in everything I was looking for. A wonderful and very kind host."
+    },
+    {
+      "name": "Jonathan",
+      "rating": 5,
+      "date": "2023-08",
+      "lang": "it",
+      "original": "Soggiorno gradevole, con la vicina Dolores sempre pronta a farci trovare fuori dalla porta i suoi biscottini bel buongiorno fatti in casa. Gli host super disponili per ogni cosa. Sembrava di essere a casa.",
+      "it": "Soggiorno gradevole, con la vicina Dolores sempre pronta a farci trovare fuori dalla porta i suoi biscottini bel buongiorno fatti in casa. Gli host super disponili per ogni cosa. Sembrava di essere a casa.",
+      "en": "A pleasant stay, with our neighbor Dolores always ready to leave her homemade good-morning cookies outside our door. The hosts are super helpful with everything. It felt like you were at home."
+    },
+    {
+      "name": "Laura",
+      "rating": 5,
+      "date": "2023-08",
+      "lang": "it",
+      "original": "Casa accogliente e pulita Proprietari super gentili e disponibili",
+      "it": "Casa accogliente e pulita Proprietari super gentili e disponibili",
+      "en": "Cozy and clean house Super friendly and helpful owners"
+    },
+    {
+      "name": "Marco",
+      "rating": 4,
+      "date": "2023-07",
+      "lang": "it",
+      "original": "Ottima accoglienza, host disponibile e cordiale, buona la pulizia, se si hanno molti bagagli si sente la mancanza dell'ascensore (non funzionante). L'appartamento è pulito ed ordinato e c'è tutto quello che serve, è però un po' vecchiotto ed alcune piccole cose si potrebbero sistemare ma per una vacanza va comunque benissimo, solo per questo e per l'ascensore non ho dato 5 stelle piene.",
+      "it": "Ottima accoglienza, host disponibile e cordiale, buona la pulizia, se si hanno molti bagagli si sente la mancanza dell'ascensore (non funzionante). L'appartamento è pulito ed ordinato e c'è tutto quello che serve, è però un po' vecchiotto ed alcune piccole cose si potrebbero sistemare ma per una vacanza va comunque benissimo, solo per questo e per l'ascensore non ho dato 5 stelle piene.",
+      "en": "Great welcome, helpful and friendly host, good cleanliness, if you have a lot of luggage you feel the lack of the elevator (not working). The apartment is clean and tidy and there is everything you need, but it is a little old and some small things could be fixed but for a vacation it is still great, just for this and for the elevator I did not give 5 full stars.",
+      "response_en": "Hi Marco, and thank you for your review! As correctly stated in the listing, the elevator is not usable!"
+    },
+    {
+      "name": "Raimondas",
+      "rating": 5,
+      "date": "2024-02",
+      "lang": "lt",
+      "original": "Būstas patiko. Labai malonūs šeimininkai. Šeimininkė stebino savo gaminamais įvairiais patiekalais ir mums pasivaišindavo. Vieta labai patogi šalia dideli prekybos centrai restoranai netoli greitkelis nereikia važiuoti per miestą.",
+      "en": "Loved the place. Very kind hosts. The host was surprised by the variety of dishes she cooked and took a walk for us. The location is very convenient next to large shopping centers restaurants near the highway do not need to drive through town."
+    }
+  ]
+}

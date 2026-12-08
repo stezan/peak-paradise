@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PeakParadise</title>
+    <title>Peak paradise · Malè, Val di Sole</title>
+    <meta name="description" content="Appartamento per tre a Malè, Val di Sole. Prenota direttamente su WhatsApp: miglior prezzo garantito. An apartment for three in Malè, Val di Sole. Book directly on WhatsApp.">
+    <meta name="theme-color" content="#1E3A5C">
     <link type="text/css" rel="stylesheet" href="styles.css">
+    <script>
+        // Match the loading sheet to the season the poster will print.
+        (function () {
+            var m = new Date().getMonth() + 1;
+            var summer = m >= 5 && m <= 10;
+            document.documentElement.style.setProperty('--ink', summer ? '#2B4F8F' : '#1E3A5C');
+            document.documentElement.style.setProperty('--paper', summer ? '#EFF2E9' : '#EAF0F2');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', summer ? '#2B4F8F' : '#1E3A5C');
+            if (!(navigator.language || 'en').toLowerCase().startsWith('it')) document.documentElement.lang = 'en';
+        })();
+    </script>
     <script type="application/javascript" src="composeApp.js"></script>
 </head>
 <body>
