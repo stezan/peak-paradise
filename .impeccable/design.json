@@ -287,7 +287,6 @@
         "hero (ink)",
         "booking strip (paper)",
         "House (ink, seed 11)",
-        "Seasons (paper, 23)",
         "Reviews (overprint, 37)",
         "Where (paper, 41)",
         "Close (ink, 53)",
@@ -390,7 +389,7 @@
       },
       {
         "name": "The Reprint Rule",
-        "body": "Switching edition swaps all four inks of the whole page at once. Edition cards in Due stagioni are always printed in their own edition's inks, whichever edition is live.",
+        "body": "Switching edition swaps all four inks of the whole page at once. The season switch in the hero header is the only way to switch; the page opens on the edition the calendar is in.",
         "section": "colors"
       },
       {
@@ -405,7 +404,7 @@
       },
       {
         "name": "The Ridge Sequence",
-        "body": "Sections alternate ink and paper down the valley, each cut along a seeded ridge in the colour above. The order is hero (ink sky) → booking strip (paper) → House (ink, seed 11) → Seasons (paper, 23) → Reviews (overprint, 37) → Where (paper, 41) → Close (ink, 53) → Guests (paper, 67) → footer (ink, 79; edge 48dp / 72dp).",
+        "body": "Sections alternate ink and paper down the valley, each cut along a seeded ridge in the colour above. The order is hero (ink sky) → booking strip (paper) → House (ink, seed 11) → Reviews (overprint, 37) → Where (paper, 41) → Close (ink, 53) → Guests (paper, 67) → footer (ink, 79; edge 48dp / 72dp).",
         "section": "layout"
       },
       {

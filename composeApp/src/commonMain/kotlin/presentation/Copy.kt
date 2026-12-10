@@ -126,8 +126,8 @@ class Copy(val language: Language) {
     // La casa
     val houseHeading = t("LA CASA", "THE APARTMENT")
     val houseBody = t(
-        "Un appartamento ampio al secondo piano di una piccola palazzina. Soggiorno con balcone sulla valle, cucina abitabile con lavastoviglie, una camera matrimoniale e una singola, bagno con doccia e lavatrice.",
-        "A spacious apartment on the second floor of a small building. A living room with a balcony over the valley, an eat-in kitchen with a dishwasher, a double and a single bedroom, and a bathroom with a shower and washing machine.",
+        "Un appartamento ampio al secondo piano di una piccola palazzina. Soggiorno con balcone sulla valle, cucina abitabile, una camera matrimoniale e una singola, bagno con doccia e lavatrice.",
+        "A spacious apartment on the second floor of a small building. A living room with a balcony over the valley, an eat-in kitchen, a double and a single bedroom, and a bathroom with a shower and washing machine.",
     )
     val houseIncluded = t(
         "Lenzuola e asciugamani inclusi · wifi veloce, velocità verificata · deposito bagagli prima e dopo il soggiorno",
@@ -142,36 +142,10 @@ class Copy(val language: Language) {
         t("BALCONE", "BALCONY"),
     )
 
-    // Due stagioni
-    val seasonsHeading = t("DUE STAGIONI", "TWO SEASONS")
-    val seasonsBody = t(
-        "Lo stesso appartamento, due valli diverse. Questa pagina si ristampa da sola a ogni stagione; puoi anche stampare l'altra edizione adesso.",
-        "One apartment, two different valleys. This page reprints itself every season; you can also print the other edition now.",
-    )
+    // Season switch
     fun seasonName(edition: Edition) = when (edition) {
         Edition.WINTER -> t("INVERNO", "WINTER")
         Edition.SUMMER -> t("ESTATE", "SUMMER")
-    }
-    fun seasonMonths(edition: Edition) = when (edition) {
-        Edition.WINTER -> t("NOVEMBRE – APRILE", "NOVEMBER – APRIL")
-        Edition.SUMMER -> t("MAGGIO – OTTOBRE", "MAY – OCTOBER")
-    }
-    fun seasonFacts(edition: Edition) = when (edition) {
-        Edition.WINTER -> listOf(
-            t("Folgarida-Marilleva e Madonna di Campiglio a pochi minuti", "Folgarida-Marilleva and Madonna di Campiglio a few minutes away"),
-            t("Impianti raggiungibili senza auto", "Ski lifts reachable without a car"),
-            t("Riscaldamento centralizzato dal 1° novembre al 30 aprile", "Central heating from 1 November to 30 April"),
-        )
-        Edition.SUMMER -> listOf(
-            t("Sentieri in Val di Peio e Val di Rabbi, a mezz'ora", "Trails in Val di Peio and Val di Rabbi, half an hour away"),
-            t("Escursioni, bici e rafting sul Noce", "Hiking, cycling and rafting on the Noce"),
-            t("Il Parco Nazionale dello Stelvio alle porte", "Stelvio National Park on the doorstep"),
-        )
-    }
-    val printingNow = t("IN STAMPA ORA", "ON THE PRESS NOW")
-    fun printOther(edition: Edition) = when (edition) {
-        Edition.WINTER -> t("Stampa l'edizione invernale", "Print the winter edition")
-        Edition.SUMMER -> t("Stampa l'edizione estiva", "Print the summer edition")
     }
 
     // Reviews
@@ -206,11 +180,6 @@ class Copy(val language: Language) {
     val guestsHeading = t("PER CHI È GIÀ QUI", "ALREADY STAYING WITH US")
     val guestsArriveTitle = t("Come arrivare", "Getting here")
     val guestsArriveBody = "Via Molini 21, 38027 Malè, Trentino, " + t("Italia", "Italy")
-    val wifiTitle = "Wifi"
-    val wifiNetwork = t("Rete", "Network")
-    val wifiPassword = "Password"
-    val copyPassword = t("Copia password", "Copy password")
-    val copied = t("Copiata", "Copied")
     val heatingTitle = t("Riscaldamento", "Heating")
     val heatingBody = t(
         "Il riscaldamento è centralizzato: acceso dal 1° novembre al 30 aprile.",

@@ -9,7 +9,7 @@ web
 ## Users
 
 - **Primary: prospective guests** deciding whether to book a holiday apartment in Malè (Val di Sole, Trentino). They are comparing options, often after finding the listing on Airbnb, and want to know whether the place suits their trip and how to book it.
-- **Secondary: current guests** who are already booked or staying and need practical info quickly: how to get there and how to get on the wifi. This content is smaller and comes after the booking story.
+- **Secondary: current guests** who are already booked or staying and need practical info quickly: how to get there, the heating season and who to call. This content is smaller and comes after the booking story.
 
 ## Product Purpose
 
@@ -23,7 +23,7 @@ You book directly with the host at the best price, guaranteed. The Airbnb listin
 
 - Visitors often arrive from Airbnb or a shared link, many of them on phones.
 - The booking conversation happens off-site: on WhatsApp, a phone call, or email with the host.
-- Current guests open the page while travelling or on arrival to find directions (Google Maps link) and wifi details.
+- Current guests open the page while travelling or on arrival to find directions (Google Maps link). Wifi details are not on the page.
 - Bilingual: Italian and English only, switchable from the header. The first language follows the visitor's browser: Italian for an Italian browser, English for everything else. All copy needs both languages.
 
 ## Capabilities and Constraints
@@ -37,13 +37,14 @@ You book directly with the host at the best price, guaranteed. The Airbnb listin
   - Central heating runs from 1 November to 30 April only.
   - Ski lifts can be reached without driving; Frank's review says the ski bus stop is a short walk away. Madonna di Campiglio and Folgarida-Marilleva are a few minutes away.
   - Wifi speed is verified.
+  - There is no dishwasher.
   - Guests can drop off luggage before check-in or after check-out.
 - Walking times (owner, 2026-12-08): town centre 3 minutes, supermarket 3 minutes.
 - Hosts: Davide and Stefano, with their mother Dolores, who welcomes guests in person.
 - Address: Via Molini 21, 38027 Malè (TN), Trentino, Italy. Map: https://maps.app.goo.gl/vAqAgEMFPgMB916SA
 - Airbnb listing: https://airbnb.it/h/trentino, rated 4.9 (hard-coded today).
 - Contact: phone and WhatsApp both on +39 392 230 8111; email stezan97@gmail.com. The site currently links only `tel:`, with no WhatsApp or email link yet.
-- **Open:** the wifi network name and password currently sit in plain text on the public page and in the repo. Whether guest-only info should stay public hasn't been decided.
+- **Decided:** the wifi network name and password are kept off the public page and out of the code.
 
 ## Brand Commitments
 

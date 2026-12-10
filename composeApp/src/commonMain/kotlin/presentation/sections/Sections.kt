@@ -1,6 +1,5 @@
 package presentation.sections
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,21 +9,16 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,10 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import domain.Contact
-import domain.Edition
 import domain.Language
-import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.DrawableResource
 import peakparadise.resources.Res
 import peakparadise.resources.photo_balcony_door_view
 import peakparadise.resources.photo_bathroom_1
@@ -46,10 +37,7 @@ import peakparadise.resources.photo_bedroom_double_1
 import peakparadise.resources.photo_bedroom_single_2
 import peakparadise.resources.photo_kitchen_table
 import peakparadise.resources.photo_living_room_wide
-import peakparadise.resources.photo_view_balcony_winter
-import peakparadise.resources.photo_view_valley_summer
 import peakparadise.resources.photo_view_window_valley
-import platform.copyToClipboard
 import platform.encodeUriComponent
 import platform.openUrl
 import presentation.Copy
@@ -66,11 +54,8 @@ import presentation.poster.Rule
 import presentation.poster.Section
 import presentation.poster.TextLink
 import presentation.poster.Txt
-import presentation.poster.ValDiSole
-import presentation.poster.spatter
 import presentation.theme.LocalInks
 import presentation.theme.LocalType
-import presentation.theme.inksFor
 
 @Composable
 private fun Heading(text: String, color: Color, wide: Boolean, modifier: Modifier = Modifier) {
@@ -162,85 +147,10 @@ private fun RoomPin(name: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun SeasonsSection(copy: Copy, current: Edition, wide: Boolean, onPrint: (Edition) -> Unit) {
-    val inks = LocalInks.current
-    val type = LocalType.current
-    Section(background = inks.paper, above = inks.ink, seed = 23, wide = wide) {
-        Column {
-            Heading(copy.seasonsHeading, inks.ink, wide)
-            Txt(copy.seasonsBody, type.body, inks.inkSoft, Modifier.padding(top = 18.dp).widthIn(max = 640.dp))
-            val cards = listOf(current, current.other)
-            if (wide) {
-                Row(Modifier.padding(top = 36.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    cards.forEach { e -> EditionCard(e, e == current, copy, wide, onPrint, Modifier.weight(1f)) }
-                }
-            } else {
-                cards.forEach { e -> EditionCard(e, e == current, copy, wide, onPrint, Modifier.padding(top = 24.dp).fillMaxWidth()) }
-            }
-        }
-    }
-}
-
-/** A small print of one edition, in that edition's own inks. */
-@Composable
-private fun EditionCard(edition: Edition, current: Boolean, copy: Copy, wide: Boolean, onPrint: (Edition) -> Unit, modifier: Modifier) {
-    val own = inksFor(edition)
-    val type = LocalType.current
-    CompositionLocalProvider(LocalInks provides own) {
-        Column(modifier.background(own.ink)) {
-            Box(Modifier.fillMaxWidth().height(if (wide) 300.dp else 270.dp)) {
-                Canvas(Modifier.fillMaxSize()) {
-                    spatter(own.paper.copy(alpha = 0.10f), own.third.copy(alpha = 0.16f), 0f, size.height * 0.6f, seed = edition.ordinal + 3)
-                    val top = size.height * 0.42f
-                    val h = size.height - top
-                    if (edition == Edition.WINTER) {
-                        drawPath(ValDiSole.far.silhouette(0f, top, size.width, h, size.height), own.third)
-                        drawPath(ValDiSole.far.crestBand(0f, top, size.width, h, 0.3f, 0.55f), own.paper)
-                        drawPath(ValDiSole.shoulder.silhouette(0f, top, size.width, h, size.height), own.overprint)
-                    } else {
-                        drawPath(ValDiSole.far.silhouette(0f, top, size.width, h, size.height), own.overprint)
-                        drawPath(ValDiSole.far.crestBand(0f, top, size.width, h, 0.2f, 0.5f), own.paper)
-                        drawPath(ValDiSole.shoulder.silhouette(0f, top, size.width, h, size.height), own.third)
-                    }
-                }
-                Txt(copy.seasonName(edition), type.display(if (wide) 88.sp else 64.sp), own.paper, Modifier.padding(20.dp))
-                Column(Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 20.dp).fillMaxWidth(0.4f)) {
-                    if (current) Pin(copy.printingNow, Modifier.align(Alignment.End).wrapContentWidth(Alignment.End, unbounded = true).padding(end = 10.dp))
-                    Plate(
-                        if (edition == Edition.WINTER) Res.drawable.photo_view_balcony_winter else Res.drawable.photo_view_valley_summer,
-                        copy.heroPhotoDescription(edition),
-                        Modifier.fillMaxWidth().aspectRatio(4f / 3f),
-                        border = 5.dp,
-                    )
-                }
-            }
-            Column(Modifier.padding(horizontal = 20.dp).padding(top = 6.dp, bottom = 20.dp)) {
-                Txt(copy.seasonMonths(edition), type.lettered(20.sp), own.thirdOnInk, Modifier.padding(top = 12.dp, bottom = 8.dp))
-                Rule(own.paper.copy(alpha = 0.35f), thickness = 1.dp)
-                copy.seasonFacts(edition).forEach { fact ->
-                    Txt(fact, type.bodySmall, own.paper, Modifier.padding(vertical = 10.dp))
-                    Rule(own.paper.copy(alpha = 0.35f), thickness = 1.dp)
-                }
-                if (!current) {
-                    PosterButton(
-                        copy.printOther(edition),
-                        onClick = { onPrint(edition) },
-                        kind = ButtonKind.Outline,
-                        onColor = own.paper,
-                        height = 50.dp,
-                        modifier = Modifier.padding(top = 18.dp).fillMaxWidth(),
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 fun ReviewsSection(copy: Copy, wide: Boolean) {
     val inks = LocalInks.current
     val type = LocalType.current
-    Section(background = inks.overprint, above = inks.paper, seed = 37, wide = wide) {
+    Section(background = inks.overprint, above = inks.ink, seed = 37, wide = wide) {
         Column {
             Heading(copy.reviewsHeading, inks.paper, wide)
             Txt(copy.reviewsIntro, type.body, inks.paper.copy(alpha = 0.92f), Modifier.padding(top = 18.dp))
@@ -334,9 +244,6 @@ fun CloseSection(copy: Copy, booking: BookingState, wide: Boolean) {
 fun GuestsSection(copy: Copy, wide: Boolean) {
     val inks = LocalInks.current
     val type = LocalType.current
-    var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) { if (copied) { delay(2000); copied = false } }
-
     Section(background = inks.paper, above = inks.ink, seed = 67, wide = wide) {
         Column {
             Txt(copy.guestsHeading, type.heading(if (wide) 44.sp else 36.sp), inks.ink)
@@ -347,26 +254,6 @@ fun GuestsSection(copy: Copy, wide: Boolean) {
                         Txt(copy.guestsArriveTitle.uppercase(), type.label, inks.ink)
                         SelectionContainer { Txt(copy.guestsArriveBody, type.bodySmall, inks.ink, Modifier.padding(top = 8.dp)) }
                         TextLink(copy.openMaps, inks.ink, { openUrl(Contact.MAPS_URL, newTab = true) }, Modifier.padding(top = 8.dp))
-                    }
-                },
-                { m ->
-                    Column(m) {
-                        Txt(copy.wifiTitle.uppercase(), type.label, inks.ink)
-                        SelectionContainer {
-                            Column {
-                                Txt("${copy.wifiNetwork}: ${Contact.WIFI_NETWORK}", type.bodySmall, inks.ink, Modifier.padding(top = 8.dp))
-                                Txt("${copy.wifiPassword}: ${Contact.WIFI_PASSWORD}", type.bodySmall, inks.ink, Modifier.padding(top = 2.dp))
-                            }
-                        }
-                        PosterButton(
-                            if (copied) copy.copied else copy.copyPassword,
-                            onClick = { copyToClipboard(Contact.WIFI_PASSWORD); copied = true },
-                            kind = ButtonKind.Outline,
-                            height = 40.dp,
-                            trailing = null,
-                            fill = false,
-                            modifier = Modifier.padding(top = 10.dp),
-                        )
                     }
                 },
                 { m ->

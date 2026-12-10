@@ -151,7 +151,7 @@ Each edition is a four-ink print: ink, paper, a third ink and the shared poster 
 
 ### Neutral
 - **Ink** (winter-ink / summer-ink): the sky, every set type colour on paper, rules, outlines, selected calendar days, and the backgrounds of the House, Close and footer bands.
-- **Paper** (winter-paper / summer-paper): the unprinted sheet. It is the background of the booking strip, the Seasons, Where and Guests sections, the plate borders, and type on ink.
+- **Paper** (winter-paper / summer-paper): the unprinted sheet. It is the background of the booking strip, the Where and Guests sections, the plate borders, and type on ink.
 - **Overprint** (winter-overprint / summer-overprint): ink multiplied with the third ink. It fills the Reviews band, the shoulder or far range, the firs, and the area behind a plate before its photo loads.
 
 ### Named Rules
@@ -159,7 +159,7 @@ Each edition is a four-ink print: ink, paper, a third ink and the shared poster 
 
 **The Red Is The Booking Rule.** Red appears on the booking action only. A disabled action stays unlit: an ink outline at 35% with its label at 50%, no red. The bar lights only once dates and guests are valid.
 
-**The Reprint Rule.** Switching edition swaps all four inks of the whole page at once. Edition cards in Due stagioni are always printed in their own edition's inks, whichever edition is live.
+**The Reprint Rule.** Switching edition swaps all four inks of the whole page at once. The season switch in the hero header is the only way to switch; the page opens on the edition the calendar is in.
 
 ## Typography
 
@@ -169,7 +169,7 @@ Each edition is a four-ink print: ink, paper, a third ink and the shared poster 
 **Character:** Tall, condensed poster lettering stands over a compact, sturdy text face. Both are narrow, so the sheet holds big words and dense specs without crowding.
 
 ### Hierarchy
-- **Display** (900, size passed per use, line-height 0.86×, −0.005em): PEAK / PARADISE across the sky. On narrow sheets this is min(23.5% of width, 96sp); on wide sheets min(10% of width, 156sp). Edition card names use 64sp narrow and 88sp wide, the Where address 40sp and 56sp, and the opening quote mark 64sp.
+- **Display** (900, size passed per use, line-height 0.86×, −0.005em): PEAK / PARADISE across the sky. On narrow sheets this is min(23.5% of width, 96sp); on wide sheets min(10% of width, 156sp). The Where address 40sp and 56sp, and the opening quote mark 64sp.
 - **Headline** (900, 48sp narrow / 72sp wide, 0.92×, +0.01em): section headings. Smaller cases are the Guests heading at 36sp / 44sp and the calendar month at 34sp.
 - **Lettered** (700, 0.03em, tnum, 1.05×): values in caps. Date and guest cells use 26sp, buttons 26sp at 52dp or more in height and 20sp below that, calendar days 20sp, place values and the calendar summary 22sp, and MALÈ · VAL DI SOLE 26sp / 34sp tracked to 0.22em in the third ink.
 - **Body** (500, 18sp / 26sp): section copy, max width 640dp (hero intro 360dp narrow, 500dp wide). **Body small** (15sp / 21sp) is used for facts, lists and helper lines.
@@ -185,13 +185,13 @@ Each edition is a four-ink print: ink, paper, a third ink and the shared poster 
 
 The inks run full-bleed. Content sits in a centred column capped at `SheetMax` (1344dp), with side gutters of 20dp on narrow sheets and 48dp on wide ones.
 
-**Breakpoint:** a single one. The sheet is wide at `maxWidth >= 900dp` (`LocalWide`). On a wide sheet, sections go to two columns with a 56dp gap (text and plate, or the two edition cards with a 20dp gap). Reviews run in pairs with a 48dp gap, and Guests info in four columns with a 32dp gap. On narrow sheets everything stacks.
+**Breakpoint:** a single one. The sheet is wide at `maxWidth >= 900dp` (`LocalWide`). On a wide sheet, sections go to two columns with a 56dp gap (text and plate). Reviews run in pairs with a 48dp gap, and Guests info in three columns with a 32dp gap. On narrow sheets everything stacks.
 
 **First viewport:** the hero fills the viewport minus the booking strip (strip 252dp narrow, 196dp wide; hero at least 440dp / 520dp tall). The paper booking strip sits directly under the hero, so the action is in the first screen.
 
 **Section rhythm:** a section is a ridge edge (56dp narrow, 88dp wide), then the content column with 28dp / 40dp above and 64dp / 96dp below. Within a section, blocks step at 18dp (heading to body), 24–28dp (body to the next block) and 36–40dp (into grids). The calendar sheet is at most 440dp wide, centred on wide sheets and docked to the bottom on narrow ones.
 
-**The Ridge Sequence.** Sections alternate ink and paper down the valley, each cut along a seeded ridge in the colour above. The order is hero (ink sky) → booking strip (paper) → House (ink, seed 11) → Seasons (paper, 23) → Reviews (overprint, 37) → Where (paper, 41) → Close (ink, 53) → Guests (paper, 67) → footer (ink, 79; edge 48dp / 72dp).
+**The Ridge Sequence.** Sections alternate light and dark down the valley (House and Reviews are two dark bands in a row, read as nearer and farther ranges), each cut along a seeded ridge in the colour above. The order is hero (ink sky) → booking strip (paper) → House (ink, seed 11) → Reviews (overprint, 37) → Where (paper, 41) → Close (ink, 53) → Guests (paper, 67) → footer (ink, 79; edge 48dp / 72dp).
 
 ## Elevation & Depth
 
@@ -202,7 +202,7 @@ There are no shadows anywhere. Depth is printed: stacked ridge layers (far range
 
 ## Shapes
 
-Every corner is square (0dp radius, no rounded modifiers in the build). Structure comes from rules and outlines: 2dp ink rules under the legend and between place rows, 2dp outlines on date cells and outline buttons, 1dp rules at 35% paper inside edition cards, and 1.5dp outlines on the room pins and the language switch. Drawn marks (arrow, chevrons, plus, minus, close) use one 2dp square-capped, mitred stroke. The star is the one filled mark. The recurring silhouette is the ridge line: the hero ranges, the edition card prints and every section's top edge.
+Every corner is square (0dp radius, no rounded modifiers in the build). Structure comes from rules and outlines: 2dp ink rules under the legend and between place rows, 2dp outlines on date cells and outline buttons, and 1.5dp outlines on the room pins and the season and language switches. Drawn marks (arrow, chevrons, plus, minus, close, snowflake, sun) use one 2dp square-capped, mitred stroke. The star is the one filled mark. The recurring silhouette is the ridge line: the hero ranges and every section's top edge.
 
 ## Components
 
@@ -218,11 +218,14 @@ Every corner is square (0dp radius, no rounded modifiers in the build). Structur
 - Underlined, hand cursor, and a 12% wash of the link colour on hover. Focus draws a 2dp border in the link colour.
 
 ### Pin
-- A label in tracked caps on a paper block (7dp × 4dp padding) with a 2dp × 10dp stem dropped 9dp in, pointing at what it names. It labels hero facts on the ridges, the room plate, and ON THE PRESS NOW on the live edition card.
+- A label in tracked caps on a paper block (7dp × 4dp padding) with a 2dp × 10dp stem dropped 9dp in, pointing at what it names. It labels hero facts on the ridges, and the room plate.
 
 ### Room pins (chips)
 - **Style:** tracked caps label, 10dp × 7dp padding, 1.5dp paper outline at 60%, 8dp gap in a wrapping row.
 - **State:** selected is a paper fill with ink text. Hover or focus adds a 16% paper wash. Focus adds a 3dp third-on-ink border. Choosing one swaps the plate.
+
+### Season switch
+- Two equal cells (snowflake WINTER · sun SUMMER) in a 1.5dp third-on-ink outline, at the left of the hero header (after the edition mark on wide sheets, with the edition mark dropping to its own line below on narrow ones). It opens on the calendar's season. A third-on-ink block slides under the chosen cell over 700ms ExpoOut while the page reprints, and the labels crossfade to ink; both are instant under reduced motion. Cells are 10dp × 7dp with 14dp marks on narrow sheets, 14dp × 9dp with 16dp marks on wide ones. Hover gives an 18% wash, and focus a 2dp paper border.
 
 ### Language switch
 - Two cells (IT · EN) in a 1.5dp third-on-ink outline. The selected cell is filled third-on-ink with ink text. Hover gives an 18% wash, and focus a 2dp paper border.
@@ -231,16 +234,13 @@ Every corner is square (0dp radius, no rounded modifiers in the build). Structur
 - The printer's specs in one line of tracked caps joined by " · ", ruled underneath with a 2dp line 9dp below. The same line heads the booking strip and the House section.
 
 ### Plate
-- A photo cropped to fill, inside a paper border (6dp default, 8dp for the wide House plate, 5dp on edition cards; an ink border when the plate sits on paper). The photo is never recoloured, and overprint fills the area behind it before it loads.
+- A photo cropped to fill, inside a paper border (6dp default, 8dp for the wide House plate; an ink border when the plate sits on paper). The photo is never recoloured, and overprint fills the area behind it before it loads.
 
 ### Booking strip (`BookingStrip`) — signature
 - The legend, then a 2dp-outlined row of cells (Arrival | Departure | Guests, split by 2dp ink rules), then the Action bar. On wide sheets the cells and bar share one row (bar 68dp); on narrow sheets the bar sits below. Date cells hold an 11sp label over a 26sp lettered value (inkSoft when empty), and hover or focus gives an 8% ink wash. The guests cell has 32dp square steppers with minus and plus marks, dimmed to 30% at their limits. Under it come a helper line (14sp, inkSoft), then the star rating and the Call / Email label-links. It appears twice: under the hero, and on a paper panel in the Close section.
 
 ### Calendar sheet (`CalendarSheet`)
 - A paper sheet over a 72% ink scrim. Arrival and Departure step cells sit in a 2dp outline, and the active step is lit (ink fill, paper text). The month is a 34sp headline with 40dp square chevron buttons. Days are 20sp lettered. A selected end is an ink fill with paper text, days in range a 45% third-ink wash, past days ink at 28%, and hover an ink wash at 10%. The footer has a 22sp lettered summary and a Solid 46dp confirm button.
-
-### Edition card
-- A small print of one edition in its own inks (`CompositionLocalProvider(LocalInks provides own)`): a sky with spatter and two ridge layers, the season name in display, an inset plate, the months in lettered third-on-ink, facts between 1dp rules, and an Outline "print this edition" button on the edition that is not live. Pressing that button reprints the page.
 
 ## Do's and Don'ts
 
@@ -257,5 +257,5 @@ Every corner is square (0dp radius, no rounded modifiers in the build). Structur
 - **Don't** print red on anything except the booking action: no red links, badges, errors or decoration.
 - **Don't** add a hue outside the edition's four inks, or pick a hand-mixed "dark" when the overprint exists.
 - **Don't** round corners or add shadows or blur.
-- **Don't** add motion beyond the load slide-up, the reprint crossfade and the calendar fade.
+- **Don't** add motion beyond the load slide-up, the reprint crossfade (with the season switch's sliding block) and the calendar fade.
 - **Don't** build the listing clone: a photo gallery or carousel, an amenity icon grid, or a sticky green booking bar.

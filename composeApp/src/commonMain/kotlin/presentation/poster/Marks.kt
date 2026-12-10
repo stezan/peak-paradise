@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The poster's few drawn marks, all in one 2dp square-ended stroke. */
-enum class Mark { ArrowRight, ChevronLeft, ChevronRight, Minus, Plus, Star, Close }
+enum class Mark { ArrowRight, ChevronLeft, ChevronRight, Minus, Plus, Star, Close, Snowflake, Sun }
 
 @Composable
 fun MarkIcon(mark: Mark, color: Color, size: Dp = 20.dp, modifier: Modifier = Modifier) {
@@ -41,6 +41,28 @@ fun MarkIcon(mark: Mark, color: Color, size: Dp = 20.dp, modifier: Modifier = Mo
             Mark.Close -> {
                 drawLine(color, p(0.22f, 0.22f), p(0.78f, 0.78f), w, StrokeCap.Square)
                 drawLine(color, p(0.78f, 0.22f), p(0.22f, 0.78f), w, StrokeCap.Square)
+            }
+            Mark.Snowflake -> {
+                // Three strokes through the centre make six arms; each arm ends in a small fork.
+                for (i in 0 until 6) {
+                    val a = i * PI / 3 - PI / 2
+                    fun at(r: Float, da: Double = 0.0) = Offset(
+                        (0.5f + r * cos(a + da).toFloat()) * s,
+                        (0.5f + r * sin(a + da).toFloat()) * s,
+                    )
+                    drawLine(color, at(0f), at(0.46f), w, StrokeCap.Square)
+                    drawLine(color, at(0.3f), at(0.44f, 0.42), w * 0.8f, StrokeCap.Square)
+                    drawLine(color, at(0.3f), at(0.44f, -0.42), w * 0.8f, StrokeCap.Square)
+                }
+            }
+            Mark.Sun -> {
+                drawCircle(color, radius = 0.19f * s, center = p(0.5f, 0.5f), style = stroke)
+                for (i in 0 until 8) {
+                    val a = i * PI / 4
+                    val c = cos(a).toFloat()
+                    val n = sin(a).toFloat()
+                    drawLine(color, p(0.5f + 0.33f * c, 0.5f + 0.33f * n), p(0.5f + 0.46f * c, 0.5f + 0.46f * n), w, StrokeCap.Square)
+                }
             }
             Mark.Star -> {
                 val path = Path()

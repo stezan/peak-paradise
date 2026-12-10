@@ -7,7 +7,5 @@ object Contact {
     const val EMAIL = "stezan97@gmail.com"
     const val MAPS_URL = "https://maps.app.goo.gl/vAqAgEMFPgMB916SA"
     const val AIRBNB_URL = "https://airbnb.it/h/trentino"
-    const val WIFI_NETWORK = "EOLO - FRITZ!Box 7430 CC"
-    const val WIFI_PASSWORD = "94820880561513530660"
     const val CAPACITY = 3
 }

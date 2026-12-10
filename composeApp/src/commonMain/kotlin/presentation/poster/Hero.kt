@@ -1,6 +1,8 @@
 package presentation.poster
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -12,6 +14,8 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -23,13 +27,19 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -86,6 +96,7 @@ fun PosterHero(
     edition: Edition,
     today: Day,
     copy: Copy,
+    onEdition: (Edition) -> Unit,
     language: Language,
     onLanguage: (Language) -> Unit,
     height: Dp,
@@ -122,13 +133,23 @@ fun PosterHero(
             content = {
           Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
           Column(Modifier.widthInMax(SheetMax)) {
+            val editionMark = copy.edition(edition, edition.yearLabel(today))
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = gutter).padding(top = if (wide) 26.dp else 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Txt(copy.edition(edition, edition.yearLabel(today)), type.label, inks.thirdOnInk, Modifier.weight(1f))
+                if (wide) {
+                    Txt(editionMark, type.label, inks.thirdOnInk, Modifier.weight(1f))
+                    SeasonSwitch(edition, copy, reducedMotion, wide, onEdition)
+                    Spacer(Modifier.width(12.dp))
+                } else {
+                    SeasonSwitch(edition, copy, reducedMotion, wide, onEdition)
+                    Spacer(Modifier.weight(1f))
+                }
                 LanguageSwitch(language, copy, onLanguage)
             }
+            // On a phone the header row only has room for the two switches; the edition mark drops below.
+            if (!wide) Txt(editionMark, type.label, inks.thirdOnInk, Modifier.padding(horizontal = gutter).padding(top = 16.dp))
 
             val titleStyle = type.display(with(LocalDensity.current) { titleSize.toSp() })
             if (wide) {
@@ -220,6 +241,59 @@ fun PosterHero(
                 band.place(0, text.height)
             }
         }
+    }
+}
+
+/**
+ * Winter | Summer, defaulting to the season the calendar is in. A block of the third ink slides
+ * under the chosen season while the whole page reprints in its inks.
+ */
+@Composable
+private fun SeasonSwitch(edition: Edition, copy: Copy, reducedMotion: Boolean, wide: Boolean, onEdition: (Edition) -> Unit) {
+    val inks = LocalInks.current
+    val duration = if (reducedMotion) 0 else 700
+    val position by animateFloatAsState(
+        if (edition == Edition.WINTER) 0f else 1f,
+        tween(duration, easing = ExpoOut),
+        label = "seasonThumb",
+    )
+    Row(
+        Modifier
+            .width(IntrinsicSize.Max)
+            .border(1.5.dp, inks.thirdOnInk)
+            .drawBehind {
+                val half = size.width / 2
+                drawRect(inks.thirdOnInk, topLeft = Offset(half * position, 0f), size = Size(half, size.height))
+            }
+            .selectableGroup(),
+    ) {
+        listOf(Edition.WINTER, Edition.SUMMER).forEach { e ->
+            SeasonOption(e, copy, e == edition, duration, wide, Modifier.weight(1f)) { onEdition(e) }
+        }
+    }
+}
+
+@Composable
+private fun SeasonOption(edition: Edition, copy: Copy, selected: Boolean, duration: Int, wide: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val inks = LocalInks.current
+    val type = LocalType.current
+    val source = remember { MutableInteractionSource() }
+    val hovered by source.collectIsHoveredAsState()
+    val focused by source.collectIsFocusedAsState()
+    val color by animateColorAsState(if (selected) inks.ink else inks.thirdOnInk, tween(duration, easing = ExpoOut), label = "seasonLabel")
+    Row(
+        modifier
+            .background(if (!selected && (hovered || focused)) inks.thirdOnInk.copy(alpha = 0.18f) else Color.Transparent)
+            .then(if (focused) Modifier.border(2.dp, inks.paper) else Modifier)
+            .hoverable(source)
+            .selectable(selected, interactionSource = source, indication = null, role = Role.Tab, onClick = onClick)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .padding(horizontal = if (wide) 14.dp else 10.dp, vertical = if (wide) 9.dp else 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+    ) {
+        MarkIcon(if (edition == Edition.WINTER) Mark.Snowflake else Mark.Sun, color, size = if (wide) 16.dp else 14.dp)
+        Txt(copy.seasonName(edition), type.label, color, Modifier.padding(start = if (wide) 8.dp else 6.dp))
     }
 }
 

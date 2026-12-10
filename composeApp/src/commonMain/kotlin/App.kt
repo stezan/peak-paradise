@@ -40,7 +40,6 @@ import presentation.sections.Footer
 import presentation.sections.GuestsSection
 import presentation.sections.HouseSection
 import presentation.sections.ReviewsSection
-import presentation.sections.SeasonsSection
 import presentation.sections.WhereSection
 import presentation.theme.LocalInks
 import presentation.theme.LocalType
@@ -56,7 +55,7 @@ fun App() = withDI(appModule) {
 
     val today = remember { Day.today() }
     val reducedMotion = remember { prefersReducedMotion() }
-    // The calendar picks the edition; "Ristampa" in Due stagioni can print the other one.
+    // The calendar picks the edition; the season switch in the header can print the other one.
     var edition by remember { mutableStateOf(Edition.forDay(today)) }
     val booking = remember { BookingState(today) }
 
@@ -81,6 +80,7 @@ fun App() = withDI(appModule) {
                         edition = edition,
                         today = today,
                         copy = copy,
+                        onEdition = { edition = it },
                         language = language,
                         onLanguage = languageManager::setLanguage,
                         height = (viewportHeight - stripHeight).coerceAtLeast(if (wide) 520.dp else 440.dp),
@@ -103,7 +103,6 @@ fun App() = withDI(appModule) {
                     }
                 }
                 item(key = "house") { HouseSection(copy, wide) }
-                item(key = "seasons") { SeasonsSection(copy, edition, wide) { edition = it } }
                 item(key = "reviews") { ReviewsSection(copy, wide) }
                 item(key = "where") { WhereSection(copy, wide) }
                 item(key = "close") { CloseSection(copy, booking, wide) }
