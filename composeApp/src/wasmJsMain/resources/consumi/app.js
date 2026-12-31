@@ -50,7 +50,7 @@ async function start() {
                 Object.assign(data.days, year.days);
                 for (const [room, days] of Object.entries(year.rooms)) Object.assign(data.rooms[room] ??= {}, days);
             });
-            renderDashboard($('dashboard'), data, pricing.data().eurPerUnit);
+            renderDashboard($('dashboard'), data, pricing.data());
             $('dashboard').hidden = false;
             if (link.exists()) {
                 $('guest-link').href = `/casa/#${link.data().token}`;

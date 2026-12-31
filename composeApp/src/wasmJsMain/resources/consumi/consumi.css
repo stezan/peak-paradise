@@ -43,6 +43,9 @@ input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px 
 .tip { position: absolute; z-index: 1; background: var(--ink); color: var(--paper); padding: 6px 10px; font-size: 15px; line-height: 20px; pointer-events: none; white-space: nowrap; }
 .tip strong { display: block; font-size: 18px; }
 
+.meter { height: 24px; border: 2px solid var(--ink); margin: 20px 0 8px; max-width: 640px; }
+.meter i { display: block; height: 100%; max-width: 100%; background: var(--ink); }
+.costs { margin: 20px 0 16px; }
 .room { display: grid; grid-template-columns: 120px 1fr 80px; gap: 12px; align-items: center; padding: 6px 0; }
 .room i { display: block; height: 20px; background: var(--ink); }
 .room span:last-child { text-align: right; font-weight: 700; }

@@ -15,7 +15,10 @@ const techemPassword = defineSecret('TECHEM_PASSWORD');
 const airbnbCalendar = defineSecret('AIRBNB_ICAL_URL');
 // Firebase Auth user IDs, not emails: anyone could register an account with any email.
 const allowedUids = defineString('ALLOWED_UIDS');
+// From the latest Techem statement, which runs from 1 July to 30 June.
 const eurPerUnit = defineString('EUR_PER_UNIT');
+const lastBillUnits = defineString('LAST_BILL_UNITS');
+const lastBillFixedEur = defineString('LAST_BILL_FIXED_EUR');
 
 export const syncTechem = onSchedule({
   schedule: '30 9 * * *',
@@ -45,7 +48,11 @@ export const syncTechem = onSchedule({
   for (const [year, data] of Object.entries(years)) {
     batch.set(db.doc(`heating/${year}`), { ...data, updatedAt: FieldValue.serverTimestamp() });
   }
-  batch.set(db.doc('settings/pricing'), { eurPerUnit: rate });
+  batch.set(db.doc('settings/pricing'), {
+    eurPerUnit: rate,
+    lastBillUnits: Number(lastBillUnits.value()) || null,
+    lastBillFixedEur: Number(lastBillFixedEur.value()) || null,
+  });
   batch.set(db.doc('settings/access'), {
     uids: allowedUids.value().split(',').map((id) => id.trim()).filter(Boolean),
   });
