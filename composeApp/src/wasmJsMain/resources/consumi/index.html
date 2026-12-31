@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Consumi · Peak paradise</title>
+    <link rel="stylesheet" href="/consumi/consumi.css">
+    <script type="module" src="/consumi/app.js"></script>
+</head>
+<body>
+<header>
+    <h1>Riscaldamento</h1>
+    <button id="sign-out" class="outline" hidden>Esci</button>
+</header>
+<main>
+    <section id="gate">
+        <p id="message" role="status">Caricamento…</p>
+        <form id="sign-in" hidden>
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button class="solid">Accedi</button>
+        </form>
+    </section>
+    <div id="dashboard" hidden></div>
+    <section id="guest" class="panel" hidden>
+        <h2>Schermo ospiti</h2>
+        <p>Apri questo link sul tablet dell'appartamento. Mostra solo il soggiorno in corso: non condividerlo online.</p>
+        <a id="guest-link" target="_blank" rel="noopener">Apri lo schermo ospiti</a>
+    </section>
+</main>
+</body>
+</html>
