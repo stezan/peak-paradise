@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { collection, doc, getDoc, getDocs, getFirestore } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js';
+import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, setDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js';
 import { renderDashboard } from './dashboard.js';
 
 const $ = (id) => document.getElementById(id);
@@ -40,8 +40,17 @@ async function start() {
         $('guest').hidden = true;
         if (!user) return say('Pagina privata. Accedi per vedere i consumi.');
         say('Caricamento…');
+        await load(user);
+    });
+
+    const actions = {
+        save: async (bill) => { await setDoc(doc(db, 'electricity', bill.from), bill); await load(auth.currentUser); },
+        remove: async (bill) => { await deleteDoc(doc(db, 'electricity', bill.from)); await load(auth.currentUser); },
+    };
+
+    async function load(user) {
         try {
-            const [years, pricing, link] = await Promise.all([getDocs(collection(db, 'heating')), getDoc(doc(db, 'settings/pricing')), getDoc(doc(db, 'settings/guestLink'))]);
+            const [years, electricity, pricing, link] = await Promise.all([getDocs(collection(db, 'heating')), getDocs(collection(db, 'electricity')), getDoc(doc(db, 'settings/pricing')), getDoc(doc(db, 'settings/guestLink'))]);
             if (auth.currentUser?.uid !== user.uid) return;
             if (years.empty) return say('Nessuna lettura disponibile.');
             const data = { days: {}, rooms: {}, building: {} };
@@ -51,7 +60,8 @@ async function start() {
                 Object.assign(data.building, year.building);
                 for (const [room, days] of Object.entries(year.rooms)) Object.assign(data.rooms[room] ??= {}, days);
             });
-            renderDashboard($('dashboard'), data, pricing.data());
+            const bills = electricity.docs.map((d) => d.data()).sort((a, b) => b.from.localeCompare(a.from));
+            renderDashboard($('dashboard'), data, pricing.data(), bills, actions);
             $('dashboard').hidden = false;
             if (link.exists()) {
                 $('guest-link').href = `/casa/#${link.data().token}`;
@@ -61,7 +71,7 @@ async function start() {
         } catch (error) {
             say(error.code === 'permission-denied' ? 'Questo account non ha accesso.' : 'Impossibile caricare i dati. Riprova più tardi.');
         }
-    });
+    }
 }
 
 start().catch(() => say('Impossibile avviare la pagina. Riprova più tardi.'));

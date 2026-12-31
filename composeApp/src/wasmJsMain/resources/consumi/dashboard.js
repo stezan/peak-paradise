@@ -1,4 +1,6 @@
-// Draws the heating dashboard from { days: {iso: units}, rooms: {key: {iso: units}} }.
+// Draws the dashboard from heating readings, { days: {iso: units}, rooms: {key: {iso: units}} }, and electricity bills.
+import { billProblem, daysIn, electricityBetween, parseAmount } from './bills.js';
+
 const ROOMS = { kitchen: 'Cucina', livingRoom: 'Soggiorno', bathroom: 'Bagno', bedroom_2: 'Camera', hallway_2: 'Disimpegno' };
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
 const number = new Intl.NumberFormat('it-IT');
@@ -116,7 +118,75 @@ function seasonPanel(season, used, buildingUsed, bill) {
             + `Con una spesa in gasolio del 20% più bassa o più alta, il totale andrebbe da ${euro.format(costs(share, 0.8)[3])} a ${euro.format(costs(share, 1.2)[3])}.`));
 }
 
-export function renderDashboard(root, { days, rooms, building = {} }, pricing) {
+function totalTile(label, heating, electricity, note) {
+    return el('div', 'tile', el('div', 'label', label), el('div', 'value', euro.format(heating + electricity.eur)),
+        el('div', '', `Riscaldamento ${euro.format(heating)}`),
+        el('div', '', `Elettricità ${euro.format(electricity.eur)}${electricity.estimated ? ' (stima)' : ''}`),
+        el('div', 'soft', note));
+}
+
+function electricityPanel(bills, { save, remove }) {
+    const panel = el('section', 'panel', el('h2', 'group', 'Elettricità'));
+    const problem = el('p');
+    problem.setAttribute('role', 'alert');
+    problem.hidden = true;
+    const attempt = async (action, button) => {
+        button.disabled = true;
+        try {
+            await action(); // redraws the page
+        } catch {
+            problem.textContent = 'Salvataggio non riuscito. Riprova.';
+            problem.hidden = false;
+            button.disabled = false;
+        }
+    };
+    if (bills.length) {
+        const rows = bills.map((bill) => {
+            const button = el('button', 'outline', 'Elimina');
+            button.setAttribute('aria-label', `Elimina la bolletta dal ${shortDay(bill.from)}`);
+            // The second click confirms, so a stray tap can't delete a bill.
+            button.onclick = () => {
+                if (button.textContent === 'Elimina') button.textContent = 'Confermi?';
+                else attempt(() => remove(bill), button);
+            };
+            button.onblur = () => { button.textContent = 'Elimina'; };
+            return el('tr', '', el('td', '', `${shortDay(bill.from)} – ${date(bill.to, { day: 'numeric', month: 'short', year: 'numeric' })}`),
+                el('td', '', euro.format(bill.eur)), el('td', '', bill.kwh === null ? '–' : number.format(bill.kwh)),
+                el('td', '', euro.format(bill.eur / daysIn(bill))), el('td', '', button));
+        });
+        const table = el('table', '', el('thead', '', el('tr', '', ...['Periodo', 'Totale', 'kWh', 'Al giorno', ''].map((h) => el('th', '', h)))), el('tbody', '', ...rows));
+        panel.append(el('p', 'soft', 'Ogni bolletta è divisa in parti uguali tra i suoi giorni. Dopo l’ultima bolletta si usa la sua media, indicata come stima.'), table);
+    } else {
+        panel.append(el('p', '', 'Nessuna bolletta. Aggiungi la prima per vedere il costo totale.'));
+    }
+
+    const form = el('form', 'bill');
+    const field = (name, label, attributes) => {
+        const input = el('input');
+        Object.assign(input, { id: `bill-${name}`, name, ...attributes });
+        const caption = el('label', '', label);
+        caption.htmlFor = input.id;
+        form.append(el('div', '', caption, input));
+        return input;
+    };
+    const from = field('from', 'Dal', { type: 'date', required: true });
+    const to = field('to', 'Al', { type: 'date', required: true });
+    const eur = field('eur', 'Totale in €', { inputMode: 'decimal', required: true, autocomplete: 'off' });
+    const kwh = field('kwh', 'kWh (facoltativo)', { inputMode: 'decimal', autocomplete: 'off' });
+    const submit = el('button', 'solid', 'Salva');
+    form.append(submit, problem);
+    form.onsubmit = (event) => {
+        event.preventDefault();
+        const bill = { from: from.value, to: to.value, eur: parseAmount(eur.value), kwh: parseAmount(kwh.value) };
+        problem.textContent = billProblem(bill, bills) ?? '';
+        problem.hidden = !problem.textContent;
+        if (problem.hidden) attempt(() => save(bill), submit);
+    };
+    panel.append(el('h2', 'costs', 'Aggiungi bolletta'), form);
+    return panel;
+}
+
+export function renderDashboard(root, { days, rooms, building = {} }, pricing, bills, actions) {
     const rate = pricing.eurPerUnit;
     const last = Object.keys(days).sort().at(-1);
     const month = last.slice(0, 7);
@@ -127,14 +197,26 @@ export function renderDashboard(root, { days, rooms, building = {} }, pricing) {
     const hasBill = ['lastBillUnits', 'lastBillFixedEur', 'lastBillInvoluntaryEur', 'lastBillBuildingUnits'].every((k) => pricing[k]);
     const other = hasBill ? otherCostsPerDay(pricing) : null;
     const others = (from) => (other ? Object.keys(days).reduce((s, d) => (d >= from ? s + other(d) : s), 0) : null);
+    const heatingSince = (from) => Object.entries(days).reduce((s, [d, v]) => (d >= from ? s + v * rate : s), 0) + (others(from) ?? 0);
+    const lastDay = date(last, { weekday: 'long', day: 'numeric', month: 'long' });
+    const monthName = date(last, { month: 'long' });
+    const firstBill = bills.at(-1)?.from;
+    const total = (label, from, note) => totalTile(label, heatingSince(from), electricityBetween(bills, from, last), note);
+    const totals = bills.length ? [el('h2', 'group', 'Totale'), el('div', 'tiles',
+        total(lastDay, last, 'ultimo giorno disponibile'),
+        total(monthName, `${month}-01`, `fino al ${shortDay(last)}`),
+        total(`Stagione ${season.name}`, season.from, firstBill > season.from ? `dal 1 lug · elettricità dal ${shortDay(firstBill)}` : 'dal 1 lug'))] : [];
     root.replaceChildren(
+        ...totals,
+        el('h2', 'group', 'Riscaldamento'),
         el('div', 'tiles',
-            tile(date(last, { weekday: 'long', day: 'numeric', month: 'long' }), days[last], rate, 'ultimo giorno disponibile', others(last)),
-            tile(date(last, { month: 'long' }), sum(days, month), rate, `fino al ${shortDay(last)}`, others(`${month}-01`)),
+            tile(lastDay, days[last], rate, 'ultimo giorno disponibile', others(last)),
+            tile(monthName, sum(days, month), rate, `fino al ${shortDay(last)}`, others(`${month}-01`)),
             tile(`Stagione ${season.name}`, used, rate, 'dal 1 lug', others(season.from))),
         dailyPanel(days, rate, other),
         roomsPanel(rooms, month, rate),
         ...(hasBill && buildingUsed ? [seasonPanel(season, used, buildingUsed, pricing)] : []),
         el('p', 'soft', `Le cifre grandi e i grafici mostrano la sola parte a consumo, a ${rate.toLocaleString('it-IT', { maximumFractionDigits: 6 })} € per unità. È il prezzo dell’ultima fattura: quello di quest’anno dipenderà dal gasolio e dai consumi di tutti. “Con tutte le voci” aggiunge quota involontaria, caldaia e noleggio dell’ultima fattura, divisi in parti uguali tra i giorni di riscaldamento (1° novembre – 30 aprile).`),
+        electricityPanel(bills, actions),
     );
 }

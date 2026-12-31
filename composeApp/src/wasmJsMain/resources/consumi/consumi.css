@@ -21,12 +21,18 @@ p { margin: 0 0 18px; max-width: 640px; }
 button { font-weight: 700; font-size: 20px; letter-spacing: .03em; min-height: 46px; padding: 0 18px; border: 2px solid currentColor; border-radius: 0; cursor: pointer; }
 .solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .outline { background: transparent; color: inherit; }
-form { max-width: 360px; }
+.bill { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 16px; max-width: 760px; margin-top: 12px; }
+.bill button { align-self: end; margin-bottom: 18px; }
+.bill p { grid-column: 1 / -1; font-weight: 700; }
+td button { min-height: 32px; font-size: 16px; padding: 0 10px; }
+#sign-in { max-width: 360px; }
 form label { display: block; font-weight: 700; font-size: 15px; }
 form input { width: 100%; min-height: 46px; margin: 4px 0 18px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: inherit; font: inherit; }
 button:disabled { opacity: .5; cursor: default; }
 input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
+.group { font-size: 48px; margin: 0 0 20px; }
+p + .panel { margin-top: 48px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-bottom: 48px; }
 .tile { border-top: 2px solid var(--ink); padding-top: 12px; }
 .label { font-weight: 700; font-size: 15px; }
