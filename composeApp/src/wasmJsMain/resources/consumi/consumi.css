@@ -31,6 +31,7 @@ input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px 
 .tile { border-top: 2px solid var(--ink); padding-top: 12px; }
 .label { font-weight: 700; font-size: 15px; }
 .value { font-weight: 900; font-size: 56px; line-height: 1.05; }
+.full { font-weight: 700; }
 .panel { margin-bottom: 48px; position: relative; }
 
 .bars { display: flex; align-items: flex-end; height: 220px; border-bottom: 2px solid var(--ink); margin-top: 32px; }

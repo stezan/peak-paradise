@@ -13,16 +13,29 @@ function el(tag, className, ...children) {
     return node;
 }
 
-function tile(label, units, rate, note) {
+// Spreads the costs that don't follow our own units over the heating days, 1 November to 30 April.
+function otherCostsPerDay(bill) {
+    const isHeating = (iso) => iso.slice(5, 7) >= '11' || iso.slice(5, 7) <= '04';
+    return (iso) => {
+        if (!isHeating(iso)) return 0;
+        const spring = Number(iso.slice(0, 4)) + (iso.slice(5, 7) >= '11' ? 1 : 0);
+        const heatingDays = (Date.UTC(spring, 4, 1) - Date.UTC(spring - 1, 10, 1)) / 86_400_000;
+        return (bill.lastBillInvoluntaryEur + bill.lastBillFixedEur) / heatingDays;
+    };
+}
+
+function tile(label, units, rate, note, others) {
     return el('div', 'tile', el('div', 'label', label), el('div', 'value', euro.format(units * rate)),
+        ...(others === null ? [] : [el('div', 'full', `${euro.format(units * rate + others)} con tutte le voci`)]),
         el('div', 'soft', `${number.format(units)} unità · ${note}`));
 }
 
-function dailyPanel(days, rate) {
+function dailyPanel(days, rate, other) {
+    const full = (iso, units) => euro.format(units * rate + other(iso));
     const recent = Object.entries(days).sort().slice(-30);
     const max = Math.max(...recent.map(([, v]) => v), 1);
     const peak = recent.findLastIndex(([, v]) => v === max);
-    const panel = el('section', 'panel', el('h2', '', `Ultimi ${recent.length} giorni`), el('div', 'soft', 'Costo stimato al giorno'));
+    const panel = el('section', 'panel', el('h2', '', `Ultimi ${recent.length} giorni`), el('div', 'soft', 'Costo a consumo stimato al giorno'));
     const tip = el('div', 'tip');
     tip.hidden = true;
     const bars = el('div', 'bars');
@@ -37,9 +50,9 @@ function dailyPanel(days, rate) {
         bar.append(fill);
         bar.tabIndex = 0;
         bar.setAttribute('role', 'img');
-        bar.setAttribute('aria-label', `${shortDay(iso)}: ${euro.format(units * rate)}, ${number.format(units)} unità`);
+        bar.setAttribute('aria-label', `${shortDay(iso)}: ${euro.format(units * rate)}, ${number.format(units)} unità${other ? `, ${full(iso, units)} con tutte le voci` : ''}`);
         const show = () => {
-            tip.replaceChildren(el('strong', '', euro.format(units * rate)), `${shortDay(iso)} · ${number.format(units)} unità`);
+            tip.replaceChildren(el('strong', '', euro.format(units * rate)), `${shortDay(iso)} · ${number.format(units)} unità${other ? ` · ${full(iso, units)} con tutte le voci` : ''}`);
             tip.hidden = false;
             const x = bar.offsetLeft + bar.offsetWidth / 2 - tip.offsetWidth / 2;
             tip.style.left = `${Math.max(0, Math.min(x, panel.clientWidth - tip.offsetWidth))}px`;
@@ -51,8 +64,8 @@ function dailyPanel(days, rate) {
         bars.append(bar);
     });
     const body = el('tbody', '', ...recent.toReversed().map(([iso, units]) =>
-        el('tr', '', el('td', '', shortDay(iso)), el('td', '', number.format(units)), el('td', '', euro.format(units * rate)))));
-    const table = el('table', '', el('thead', '', el('tr', '', el('th', '', 'Giorno'), el('th', '', 'Unità'), el('th', '', 'Stima'))), body);
+        el('tr', '', el('td', '', shortDay(iso)), el('td', '', number.format(units)), el('td', '', euro.format(units * rate)), ...(other ? [el('td', '', full(iso, units))] : []))));
+    const table = el('table', '', el('thead', '', el('tr', '', el('th', '', 'Giorno'), el('th', '', 'Unità'), el('th', '', 'A consumo'), ...(other ? [el('th', '', 'Completo')] : []))), body);
     panel.append(bars, el('div', 'axis soft', el('span', '', shortDay(recent[0][0])), el('span', '', shortDay(recent.at(-1)[0]))),
         tip, el('details', '', el('summary', '', 'Mostra tabella'), table));
     return panel;
@@ -112,14 +125,16 @@ export function renderDashboard(root, { days, rooms, building = {} }, pricing) {
     const used = sinceStart(days);
     const buildingUsed = sinceStart(building);
     const hasBill = ['lastBillUnits', 'lastBillFixedEur', 'lastBillInvoluntaryEur', 'lastBillBuildingUnits'].every((k) => pricing[k]);
+    const other = hasBill ? otherCostsPerDay(pricing) : null;
+    const others = (from) => (other ? Object.keys(days).reduce((s, d) => (d >= from ? s + other(d) : s), 0) : null);
     root.replaceChildren(
         el('div', 'tiles',
-            tile(date(last, { weekday: 'long', day: 'numeric', month: 'long' }), days[last], rate, 'ultimo giorno disponibile'),
-            tile(date(last, { month: 'long' }), sum(days, month), rate, `fino al ${shortDay(last)}`),
-            tile(`Stagione ${season.name}`, used, rate, 'dal 1 lug')),
-        dailyPanel(days, rate),
+            tile(date(last, { weekday: 'long', day: 'numeric', month: 'long' }), days[last], rate, 'ultimo giorno disponibile', others(last)),
+            tile(date(last, { month: 'long' }), sum(days, month), rate, `fino al ${shortDay(last)}`, others(`${month}-01`)),
+            tile(`Stagione ${season.name}`, used, rate, 'dal 1 lug', others(season.from))),
+        dailyPanel(days, rate, other),
         roomsPanel(rooms, month, rate),
         ...(hasBill && buildingUsed ? [seasonPanel(season, used, buildingUsed, pricing)] : []),
-        el('p', 'soft', `Stima della sola quota a consumo, a ${rate.toLocaleString('it-IT', { maximumFractionDigits: 6 })} € per unità. È il prezzo dell’ultima fattura: quello di quest’anno dipenderà dal gasolio e dai consumi di tutti. Quota involontaria e costi fissi non sono inclusi nei grafici.`),
+        el('p', 'soft', `Le cifre grandi e i grafici mostrano la sola parte a consumo, a ${rate.toLocaleString('it-IT', { maximumFractionDigits: 6 })} € per unità. È il prezzo dell’ultima fattura: quello di quest’anno dipenderà dal gasolio e dai consumi di tutti. “Con tutte le voci” aggiunge quota involontaria, caldaia e noleggio dell’ultima fattura, divisi in parti uguali tra i giorni di riscaldamento (1° novembre – 30 aprile).`),
     );
 }
