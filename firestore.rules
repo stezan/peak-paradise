@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid in
+          get(/databases/$(database)/documents/settings/access).data.uids;
+    }
+    match /heating/{year} { allow read: if isOwner(); }
+    match /settings/pricing { allow read: if isOwner(); }
+    match /settings/guestLink { allow read: if isOwner(); }
+    // Whoever has the tablet's link can open its one document. Links can't be listed.
+    match /guest/{token} { allow get: if true; }
+    // Everything else, and every write, is denied. The sync job bypasses these rules.
+  }
+}

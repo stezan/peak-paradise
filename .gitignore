@@ -16,3 +16,9 @@ captures
 !*.xcodeproj/project.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
+
+node_modules/
+functions/.env*
+functions/.secret.local
+firebase-debug.log
+firestore-debug.log

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "semi condensed\",sans-serif",
+        "createdAt": "2026-12-31T14:20:54.123Z",
+        "reason": "Agent triage: parser split 'Barlow Semi Condensed', which DESIGN.md declares as the body font; sans-serif is only the loading fallback"
+      }
+    ]
+  }
+}
