@@ -72,43 +72,46 @@ function roomsPanel(rooms, month, rate) {
 // Techem bills from 1 July to 30 June.
 function seasonOf(iso) {
     const start = Number(iso.slice(0, 4)) - (iso.slice(5, 7) < '07' ? 1 : 0);
-    return { from: `${start}-07-01`, heatingEnd: `${start + 1}-04-30`, name: `${start}/${String(start + 1).slice(2)}` };
+    return { from: `${start}-07-01`, name: `${start}/${String(start + 1).slice(2)}` };
 }
 
-function seasonPanel(days, last, season, used, { eurPerUnit: rate, lastBillUnits, lastBillFixedEur }) {
-    const share = Math.round((used / lastBillUnits) * 100);
-    const fill = el('i');
-    fill.style.width = `${Math.min(share, 100)}%`;
+// The variable cost is a pool shared by consumption, so the bill follows our share of the
+// building's units. That pool and the involuntary share are fuel: both follow its total cost.
+function seasonPanel(season, used, buildingUsed, bill) {
+    const pool = bill.lastBillBuildingUnits * bill.eurPerUnit;
+    const lastShare = bill.lastBillUnits / bill.lastBillBuildingUnits;
+    const share = used / buildingUsed;
+    const costs = (s, fuel = 1) => {
+        const parts = [pool * s * fuel, bill.lastBillInvoluntaryEur * fuel, bill.lastBillFixedEur];
+        return [...parts, parts.reduce((x, y) => x + y)];
+    };
+    const percent = (v) => `${Math.round(v * 100)}%`;
+    const before = costs(lastShare);
+    const now = costs(share);
+    const names = ['A consumo', 'Quota involontaria', 'Caldaia e noleggio', 'Totale'];
     const row = (...cells) => el('tr', '', ...cells.map((c) => el('td', '', c)));
-    const costs = (units) => [units * rate, lastBillFixedEur, units * rate + lastBillFixedEur];
-    const before = costs(lastBillUnits);
-
-    // Assumes the last 30 days' pace holds until the heating is switched off on 30 April.
-    const daysLeft = Math.round((Date.parse(season.heatingEnd) - Date.parse(last)) / 86_400_000);
-    const recent = Object.entries(days).filter(([d]) => d >= season.from).sort().slice(-30).map(([, v]) => v);
-    const pace = recent.reduce((s, v) => s + v, 0) / recent.length;
-    const projected = daysLeft > 0 && recent.length === 30 ? Math.round(used + pace * daysLeft) : null;
-    const now = projected && costs(projected);
-
-    const head = el('tr', '', el('th', '', 'Costi'), el('th', '', 'Ultima fattura'), ...(now ? [el('th', '', 'A questo ritmo')] : []));
-    const names = ['A consumo', 'Fissi e involontari', 'Totale'];
-    const table = el('table', 'costs', el('thead', '', head), el('tbody', '',
-        row('Unità', number.format(lastBillUnits), ...(now ? [number.format(projected)] : [])),
-        ...names.map((name, i) => row(name, euro.format(before[i]), ...(now ? [euro.format(now[i])] : [])))));
+    const fill = el('i');
+    fill.style.width = percent(share);
     return el('section', 'panel', el('h2', '', `Stagione ${season.name}`),
-        el('div', 'soft', 'Confronto con l’ultima fattura Techem, da luglio a giugno'),
-        el('div', 'meter', fill), el('div', '', `${number.format(used)} unità su ${number.format(lastBillUnits)}: il ${share}% dell’intera stagione scorsa`),
-        table, el('p', 'soft', now
-            ? 'La proiezione estende il ritmo degli ultimi 30 giorni fino al 30 aprile, con le tariffe dell’ultima fattura. Non tiene conto del meteo.'
-            : 'Calcolato con le tariffe dell’ultima fattura.'));
+        el('div', 'soft', 'La vostra parte dei consumi di tutto il condominio, dal 1° luglio'),
+        el('div', 'meter', fill),
+        el('div', '', `${number.format(used)} unità su ${number.format(buildingUsed)}: il ${percent(share)}. La stagione scorsa era il ${percent(lastShare)}.`),
+        el('table', 'costs',
+            el('thead', '', el('tr', '', el('th', '', 'Costi'), el('th', '', 'Ultima fattura'), el('th', '', 'Stima stagione'))),
+            el('tbody', '', ...names.map((name, i) => row(name, euro.format(before[i]), euro.format(now[i]))))),
+        el('p', 'soft', `La stima suppone che la vostra parte resti il ${percent(share)} e che il condominio spenda in gasolio quanto l’anno scorso. `
+            + `Con una spesa in gasolio del 20% più bassa o più alta, il totale andrebbe da ${euro.format(costs(share, 0.8)[3])} a ${euro.format(costs(share, 1.2)[3])}.`));
 }
 
-export function renderDashboard(root, { days, rooms }, pricing) {
+export function renderDashboard(root, { days, rooms, building = {} }, pricing) {
     const rate = pricing.eurPerUnit;
     const last = Object.keys(days).sort().at(-1);
     const month = last.slice(0, 7);
     const season = seasonOf(last);
-    const used = Object.entries(days).reduce((s, [d, v]) => (d >= season.from ? s + v : s), 0);
+    const sinceStart = (series) => Object.entries(series).reduce((s, [d, v]) => (d >= season.from ? s + v : s), 0);
+    const used = sinceStart(days);
+    const buildingUsed = sinceStart(building);
+    const hasBill = ['lastBillUnits', 'lastBillFixedEur', 'lastBillInvoluntaryEur', 'lastBillBuildingUnits'].every((k) => pricing[k]);
     root.replaceChildren(
         el('div', 'tiles',
             tile(date(last, { weekday: 'long', day: 'numeric', month: 'long' }), days[last], rate, 'ultimo giorno disponibile'),
@@ -116,7 +119,7 @@ export function renderDashboard(root, { days, rooms }, pricing) {
             tile(`Stagione ${season.name}`, used, rate, 'dal 1 lug')),
         dailyPanel(days, rate),
         roomsPanel(rooms, month, rate),
-        ...(pricing.lastBillUnits && pricing.lastBillFixedEur ? [seasonPanel(days, last, season, used, pricing)] : []),
-        el('p', 'soft', `Stima della sola quota a consumo, a ${rate.toLocaleString('it-IT', { maximumFractionDigits: 6 })} € per unità. Nei grafici i costi fissi e involontari non sono inclusi.`),
+        ...(hasBill && buildingUsed ? [seasonPanel(season, used, buildingUsed, pricing)] : []),
+        el('p', 'soft', `Stima della sola quota a consumo, a ${rate.toLocaleString('it-IT', { maximumFractionDigits: 6 })} € per unità. È il prezzo dell’ultima fattura: quello di quest’anno dipenderà dal gasolio e dai consumi di tutti. Quota involontaria e costi fissi non sono inclusi nei grafici.`),
     );
 }

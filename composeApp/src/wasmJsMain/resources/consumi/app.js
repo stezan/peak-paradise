@@ -44,10 +44,11 @@ async function start() {
             const [years, pricing, link] = await Promise.all([getDocs(collection(db, 'heating')), getDoc(doc(db, 'settings/pricing')), getDoc(doc(db, 'settings/guestLink'))]);
             if (auth.currentUser?.uid !== user.uid) return;
             if (years.empty) return say('Nessuna lettura disponibile.');
-            const data = { days: {}, rooms: {} };
+            const data = { days: {}, rooms: {}, building: {} };
             years.forEach((snapshot) => {
                 const year = snapshot.data();
                 Object.assign(data.days, year.days);
+                Object.assign(data.building, year.building);
                 for (const [room, days] of Object.entries(year.rooms)) Object.assign(data.rooms[room] ??= {}, days);
             });
             renderDashboard($('dashboard'), data, pricing.data());

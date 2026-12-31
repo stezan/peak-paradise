@@ -18,6 +18,15 @@ test('leaves out today, missing and invalid days but keeps real zeros', () => {
   assert.deepEqual(out['2040'].rooms.kitchen, out['2040'].days);
 });
 
+test('works out the whole building from the average flat', () => {
+  const data = response([day('2040-12-29', 10), day('2040-12-30', 10)]);
+  const unit = data.consumptionByType.HEATING.Unit;
+  unit.avgConsumptionsPerYear = series(2040, [day('2040-12-29', 4.125), day('2040-12-30', 5)]).Unit.consumptionsPerYear;
+  assert.deepEqual(heatingByYear(data, '2040-12-31')['2040'].building, {});
+  unit.consumptionStatistics = { 2040: { totalRealestateConsumption: 73, averageRealestateConsumption: 9.125 } };
+  assert.deepEqual(heatingByYear(data, '2040-12-31')['2040'].building, { '2040-12-29': 33, '2040-12-30': 40 });
+});
+
 test('picks up 31 December on 1 January', () => {
   assert.equal(heatingByYear(response([day('2040-12-31', 40)]), '2041-01-01')['2040'].days['2040-12-31'], 40);
 });

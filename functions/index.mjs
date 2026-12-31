@@ -19,6 +19,8 @@ const allowedUids = defineString('ALLOWED_UIDS');
 const eurPerUnit = defineString('EUR_PER_UNIT');
 const lastBillUnits = defineString('LAST_BILL_UNITS');
 const lastBillFixedEur = defineString('LAST_BILL_FIXED_EUR');
+const lastBillInvoluntaryEur = defineString('LAST_BILL_INVOLUNTARY_EUR');
+const lastBillBuildingUnits = defineString('LAST_BILL_BUILDING_UNITS');
 
 export const syncTechem = onSchedule({
   schedule: '30 9 * * *',
@@ -52,6 +54,8 @@ export const syncTechem = onSchedule({
     eurPerUnit: rate,
     lastBillUnits: Number(lastBillUnits.value()) || null,
     lastBillFixedEur: Number(lastBillFixedEur.value()) || null,
+    lastBillInvoluntaryEur: Number(lastBillInvoluntaryEur.value()) || null,
+    lastBillBuildingUnits: Number(lastBillBuildingUnits.value()) || null,
   });
   batch.set(db.doc('settings/access'), {
     uids: allowedUids.value().split(',').map((id) => id.trim()).filter(Boolean),
